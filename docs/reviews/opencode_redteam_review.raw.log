@@ -1,0 +1,465 @@
+
+> plan · gemini-4-neon
+
+✱ Glob "**/*" in . · 100 matches
+✱ Glob "**/*" in scripts · 1 match
+✱ Glob "**/*" in dist · 2 matches
+✱ Glob "**/*" in docs · 39 matches
+✱ Glob "**/*" in app/src · 35 matches
+→ Read README.md
+→ Read THIRD_PARTY_NOTICES.md
+→ Read LICENSE
+→ Read docs/SUBMISSION_FORM.md
+→ Read docs/OWNER_UPLOAD_CHECKLIST.md
+→ Read docs/SCREENSHOTS.md
+→ Read docs/demo_captions.srt
+→ Read docs/DEMO_SCRIPT.md
+→ Read docs/ARCHITECTURE.md
+→ Read docs/VERIFICATION.md
+→ Read site/config.js
+→ Read .gitignore
+→ Read docs/reviews/opencode_architecture_review.md
+→ Read docs/reviews/IMPLEMENTATION_NOTES.md
+→ Read site/index.html
+→ Read scripts/emulator_smoke.sh
+→ Read Dockerfile
+→ Read site/script.js
+→ Read site/README.md
+→ Read docs/screenshots/capture_sequence.sh
+→ Read dist/SHA256SUMS.txt
+→ Read docs/verification/test-summary.txt
+→ Read docs/verification/emulator_smoke.log
+→ Read docs/verification/apk-permissions.txt
+→ Read docs/verification/apk-badging.txt
+→ Read gradle/libs.versions.toml
+→ Read docs/verification/dist-sha256.txt
+→ Read app/build.gradle.kts
+→ Read docs/verification/release-build.txt
+→ Read app/src/main/AndroidManifest.xml
+→ Read app/src/main/java/com/dawnclerk/mise/navigation/MiseWindows.kt
+→ Read app/src/main/java/com/dawnclerk/mise/Main.kt
+→ Read app/src/main/java/com/dawnclerk/mise/platform/SpatialApplication.kt
+→ Read app/src/main/java/com/dawnclerk/mise/platform/LaunchActivity.kt
+→ Read app/src/main/java/com/dawnclerk/mise/state/MiseState.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/TimerVolume.kt
+→ Read app/src/main/java/com/dawnclerk/mise/logic/CookTimer.kt
+→ Read app/src/main/java/com/dawnclerk/mise/ui/MiseUi.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/CookPage.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/HomePage.kt
+→ Read app/src/androidTest/java/com/dawnclerk/mise/ExampleInstrumentedTest.kt
+→ Read app/src/main/java/com/dawnclerk/mise/logic/CookNavigator.kt
+→ Read app/src/main/java/com/dawnclerk/mise/model/RecipeCatalog.kt
+→ Read app/src/main/java/com/dawnclerk/mise/model/Recipe.kt
+→ Read app/src/main/java/com/dawnclerk/mise/logic/RecipeScaler.kt
+→ Read settings.gradle.kts
+→ Read app/src/test/java/com/dawnclerk/mise/RecipeScalerTest.kt
+→ Read app/src/test/java/com/dawnclerk/mise/RecipeCatalogTest.kt
+→ Read app/src/test/java/com/dawnclerk/mise/CookTimerTest.kt
+→ Read app/src/test/java/com/dawnclerk/mise/CookNavigatorTest.kt
+→ Read docs/reviews/opencode_redteam_review.raw.log [offset=1, limit=100]
+→ Read docs/verification/testDebugUnitTest.log
+→ Read app/.gitignore
+→ Read docs/reviews/opencode_architecture_review.raw.log [limit=100, offset=1]
+→ Read app/src/main/res/values/strings.xml
+→ Read docs/architecture.png
+→ Read docs/screenshots/web/01_library.jpg
+→ Read docs/screenshots/web/05_timer_totem_multi.jpg
+→ Read docs/screenshots/web/06_timer_totem_finished.jpg
+
+$ python3 - <<'PY'
+import os, re, hashlib, fnmatch
+
+root = "$HOME/pico-mise"
+
+print("=== 1. APK SHA256 & SIZE ===")
+apk = os.path.join(root, "dist/Mise-1.0.0.apk")
+if os.path.exists(apk):
+    h = hashlib.sha256(open(apk, "rb").read()).hexdigest()
+    print(f"size={os.path.getsize(apk)} sha256={h}")
+else:
+    print("MISSING APK")
+
+print("\n=== 2. CHECK ALL MARKDOWN LINKS ===")
+link_re = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+for dirpath, dirnames, filenames in os.walk(root):
+    dirnames[:] = [d for d in dirnames if d not in ('.gradle', 'build', '.git')]
+    for fn in sorted(filenames):
+        if fn.endswith('.md') or fn.endswith('.html'):
+            full = os.path.join(dirpath, fn)
+            rel_file = os.path.relpath(full, root)
+            text = open(full, encoding='utf-8', errors='replace').read()
+            if fn.endswith('.md'):
+                for m in link_re.finditer(text):
+                    target = m.group(1).strip()
+                    if target.startswith(('http://', 'https://', '#', 'mailto:')):
+                        continue
+                    target_path = target.split('#')[0]
+                    if not target_path:
+                        continue
+                    resolved = os.path.normpath(os.path.join(dirpath, target_path))
+                    if not os.path.exists(resolved):
+                        print(f"BROKEN MD LINK in {rel_file}: ({target}) -> {os.path.relpath(resolved, root)}")
+            elif fn.endswith('.html'):
+                for m in re.finditer(r'data-doc="([^"]+)"', text):
+                    doc = m.group(1)
+                    resolved = os.path.join(root, doc)
+                    if not os.path.exists(resolved):
+                        print(f"BROKEN HTML data-doc in {rel_file}: {doc}")
+
+print("\n=== 3. FILES MATCHED BY .gitignore (*.log, *.apk, build/) THAT ARE REFERENCED ===")
+for dirpath, dirnames, filenames in os.walk(root):
+    dirnames[:] = [d for d in dirnames if d not in ('.gradle', 'build', '.git')]
+    for fn in sorted(filenames):
+        rel = os.path.relpath(os.path.join(dirpath, fn), root)
+        if fn.endswith('.log') or fn.endswith('.apk'):
+            print("IGNORED BY .gitignore:", rel)
+
+print("\n=== 4. CHECK docs/ TOP-LEVEL LISTING ===")
+for entry in sorted(os.listdir(os.path.join(root, "docs"))):
+    print("docs/" + entry)
+
+print("\n=== 5. CHECK FOR $HOME LEAKS IN REPO FILES ===")
+for dirpath, dirnames, filenames in os.walk(root):
+    dirnames[:] = [d for d in dirnames if d not in ('.gradle', 'build', '.git')]
+    for fn in sorted(filenames):
+        if fn.endswith(('.png', '.jpg', '.jar', '.apk', '.bin', '.lock')):
+            continue
+        full = os.path.join(dirpath, fn)
+        txt = open(full, encoding='utf-8', errors='replace').read()
+        if '$HOME' in txt:
+            print("LOCAL PATH LEAK ($HOME):", os.path.relpath(full, root))
+
+print("\n=== 6. CHECK UNREFERENCED / SUSPICIOUS ASSETS OR STRINGS ===")
+for pat in ['AI_DISCLOSURE', 'AGENTIC_WORKFLOW', 'Settings/About', 'opencode_redteam_review', 'box.usdz', 'sci_fi_box', 'ExampleUnitTest', 'ExampleInstrumentedTest', 'hand-ray', 'passthrough', 'headset', 'Frontier']:
+    hits = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ('.gradle', 'build', '.git')]
+        for fn in sorted(filenames):
+            if fn.endswith(('.png', '.jpg', '.jar', '.apk', '.bin', '.lock', '.raw.log')):
+                continue
+            full = os.path.join(dirpath, fn)
+            txt = open(full, encoding='utf-8', errors='replace').read()
+            if pat in txt:
+                hits.append(os.path.relpath(full, root))
+    print(f"GREP {pat!r}: {hits}")
+PY
+=== 1. APK SHA256 & SIZE ===
+size=27290723 sha256=417114ce908f85a39f2281880a18e8067ea24440bcd3f6801fb6c6e655f86457
+
+=== 2. CHECK ALL MARKDOWN LINKS ===
+BROKEN MD LINK in THIRD_PARTY_NOTICES.md: (../LICENSE) -> ../LICENSE
+BROKEN MD LINK in docs/AGENTIC_WORKFLOW.md: (reviews/opencode_redteam_review.md) -> docs/reviews/opencode_redteam_review.md
+BROKEN MD LINK in docs/SCREENSHOTS.md: (01_library.png) -> docs/01_library.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (02_library_scaled.png) -> docs/02_library_scaled.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (03_cook_mode.png) -> docs/03_cook_mode.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (04_cook_timer_running.png) -> docs/04_cook_timer_running.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (05_timer_totem_multi.png) -> docs/05_timer_totem_multi.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (06_timer_totem_finished.png) -> docs/06_timer_totem_finished.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (07_cook_done.png) -> docs/07_cook_done.png
+BROKEN MD LINK in docs/SCREENSHOTS.md: (web/) -> docs/web
+BROKEN MD LINK in docs/SCREENSHOTS.md: (../../site/) -> ../site
+BROKEN MD LINK in docs/SCREENSHOTS.md: (../../scripts/emulator_smoke.sh) -> ../scripts/emulator_smoke.sh
+BROKEN MD LINK in docs/SCREENSHOTS.md: (../verification/) -> verification
+BROKEN MD LINK in docs/reviews/IMPLEMENTATION_NOTES.md: (opencode_redteam_review.md) -> docs/reviews/opencode_redteam_review.md
+BROKEN MD LINK in docs/reviews/IMPLEMENTATION_NOTES.md: (opencode_redteam_review.md) -> docs/reviews/opencode_redteam_review.md
+
+=== 3. FILES MATCHED BY .gitignore (*.log, *.apk, build/) THAT ARE REFERENCED ===
+IGNORED BY .gitignore: dist/Mise-1.0.0.apk
+IGNORED BY .gitignore: docs/verification/emulator_smoke.log
+IGNORED BY .gitignore: docs/verification/testDebugUnitTest.log
+IGNORED BY .gitignore: docs/reviews/opencode_architecture_review.raw.log
+IGNORED BY .gitignore: docs/reviews/opencode_redteam_review.raw.log
+
+=== 4. CHECK docs/ TOP-LEVEL LISTING ===
+docs/AGENTIC_WORKFLOW.md
+docs/AI_DISCLOSURE.md
+docs/ARCHITECTURE.md
+docs/DEMO_SCRIPT.md
+docs/OWNER_UPLOAD_CHECKLIST.md
+docs/SCREENSHOTS.md
+docs/SUBMISSION_FORM.md
+docs/VERIFICATION.md
+docs/architecture.png
+docs/architecture.svg
+docs/demo_captions.srt
+docs/reviews
+docs/screenshots
+docs/verification
+
+=== 5. CHECK FOR $HOME LEAKS IN REPO FILES ===
+LOCAL PATH LEAK ($HOME): local.properties
+LOCAL PATH LEAK ($HOME): docs/screenshots/capture_sequence.sh
+LOCAL PATH LEAK ($HOME): docs/reviews/opencode_architecture_review.raw.log
+
+=== 6. CHECK UNREFERENCED / SUSPICIOUS ASSETS OR STRINGS ===
+GREP 'AI_DISCLOSURE': ['README.md', 'docs/AGENTIC_WORKFLOW.md', 'docs/OWNER_UPLOAD_CHECKLIST.md', 'docs/SUBMISSION_FORM.md', 'site/index.html']
+GREP 'AGENTIC_WORKFLOW': ['README.md', 'docs/AI_DISCLOSURE.md', 'docs/ARCHITECTURE.md', 'docs/SUBMISSION_FORM.md', 'site/index.html']
+GREP 'Settings/About': ['docs/DEMO_SCRIPT.md']
+GREP 'opencode_redteam_review': ['docs/AGENTIC_WORKFLOW.md', 'docs/AI_DISCLOSURE.md', 'docs/reviews/IMPLEMENTATION_NOTES.md']
+GREP 'box.usdz': ['docs/reviews/IMPLEMENTATION_NOTES.md', 'docs/reviews/opencode_architecture_review.md']
+GREP 'sci_fi_box': ['docs/reviews/IMPLEMENTATION_NOTES.md', 'docs/reviews/opencode_architecture_review.md']
+GREP 'ExampleUnitTest': ['docs/reviews/IMPLEMENTATION_NOTES.md', 'docs/reviews/opencode_architecture_review.md']
+GREP 'ExampleInstrumentedTest': ['app/src/androidTest/java/com/dawnclerk/mise/ExampleInstrumentedTest.kt']
+GREP 'hand-ray': ['README.md', 'docs/DEMO_SCRIPT.md', 'docs/SUBMISSION_FORM.md']
+GREP 'passthrough': ['README.md', 'docs/AI_DISCLOSURE.md', 'docs/ARCHITECTURE.md', 'docs/DEMO_SCRIPT.md', 'docs/OWNER_UPLOAD_CHECKLIST.md', 'docs/SCREENSHOTS.md', 'docs/SUBMISSION_FORM.md', 'docs/VERIFICATION.md', 'docs/demo_captions.srt', 'docs/reviews/opencode_architecture_review.md', 'site/index.html']
+GREP 'headset': ['README.md', 'docs/AI_DISCLOSURE.md', 'docs/DEMO_SCRIPT.md', 'docs/SUBMISSION_FORM.md', 'docs/VERIFICATION.md', 'site/index.html']
+GREP 'Frontier': ['README.md', 'docs/ARCHITECTURE.md', 'docs/OWNER_UPLOAD_CHECKLIST.md', 'docs/SUBMISSION_FORM.md']
+
+→ Read docs/screenshots/web/03_cook_mode.jpg
+→ Read docs/screenshots/web/07_cook_done.jpg
+→ Read docs/screenshots/web/04_cook_timer_running.jpg
+→ Read docs/AI_DISCLOSURE.md
+→ Read docs/AGENTIC_WORKFLOW.md
+→ Read docs/screenshots/web/02_library_scaled.jpg
+→ Read docs/architecture.png
+→ Read docs/screenshots/web/06_timer_totem_finished.jpg
+→ Read docs/screenshots/web/05_timer_totem_multi.jpg
+→ Read gradle.properties
+→ Read build.gradle.kts
+
+$ python3 - <<'PY'
+import os, re
+root = "$HOME/pico-mise"
+# Check for any sensitive strings, other competition mentions, [internal-workspace] mentions, etc.
+patterns = [
+    r'[internal-workspace]', r'deepseek-harness', r'/Users/', r'API_KEY', r'token', r'secret',
+    r'[other opportunity]', r'[other opportunity]', r'[other opportunity]', r'[internal prioritization note]', r'[internal prioritization note]',
+    r'hand-ray', r'hand tracking', r'passthrough', r'Settings/About', r'27\.2',
+    r'openclaw', r'opencode_redteam_review', r'vibe-coded', r'ExampleInstrumentedTest',
+    r'Tom[aá]s', r'Dawnclerk', r'Czech', r'tommysBreakthroughs'
+]
+for pat in patterns:
+    rx = re.compile(pat, re.IGNORECASE)
+    matches = []
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if d not in ('.gradle', 'build', '.git')]
+        for fn in sorted(fns):
+            if fn.endswith(('.png', '.jpg', '.jar', '.apk', '.bin', '.lock', '.raw.log')):
+                continue
+            p = os.path.join(dp, fn)
+            rel = os.path.relpath(p, root)
+            for i, line in enumerate(open(p, encoding='utf-8', errors='replace'), 1):
+                if rx.search(line):
+                    matches.append(f"{rel}:{i}: {line.strip()[:120]}")
+    if matches:
+        print(f"\n=== PATTERN: {pat} ({len(matches)}) ===")
+        for m in matches[:15]:
+            print(" ", m)
+PY
+=== PATTERN: [internal-workspace] (2) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+  docs/AGENTIC_WORKFLOW.md:28: --name Mise --package com.dawnclerk.mise --dir pico-mise
+
+=== PATTERN: /Users/ (3) ===
+  local.properties:8: sdk.dir=$HOME/Library/Android/sdk
+  local.properties:9: spatial.tools.dir=$HOME/Library/PICO/sdk
+  docs/screenshots/capture_sequence.sh:5: export PICO_HOME=$HOME/Library/PICO/sdk
+
+=== PATTERN: [other opportunity] (1) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+
+=== PATTERN: [other opportunity] (1) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+
+=== PATTERN: [other opportunity] (1) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+
+=== PATTERN: [internal prioritization note] (1) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+
+=== PATTERN: [internal prioritization note] (1) ===
+  docs/AGENTIC_WORKFLOW.md:20: The live official rules were read for [other opportunity], PICO Space Program, [other opportunity] × JetBrains, Open Agentic Web and the Kagg
+
+=== PATTERN: hand-ray (3) ===
+  README.md:27: | PICO Spatial UI | PICO `Text`, spatial material cards, spatial hover feedback and clickable targets that work with PIC
+  docs/DEMO_SCRIPT.md:10: 2. Set the emulator to a comfortable pointer/hand-ray position; the Library window should be front and centre.
+  docs/SUBMISSION_FORM.md:89: 4. Use the pointer/hand-ray to select a recipe, scale servings with −/+, then tap **Cook mode**. Tap **Start 0:30 timer*
+
+=== PATTERN: hand tracking (8) ===
+  README.md:31: Mise deliberately does **not** use the camera, passthrough, eye tracking or hand tracking. It is an honest Native Spatia
+  README.md:135: - **No passthrough, camera, hand tracking, eye tracking or scene understanding.** The spatial value is in multi-window c
+  docs/AI_DISCLOSURE.md:39: - No physical PICO headset was available. Mise does **not** claim passthrough, camera, hand tracking, eye tracking, voic
+  docs/DEMO_SCRIPT.md:28: | 1:47–2:03 | Library or Totem, subtle slow push-in | Show the live app again; optionally show the Settings/About screen
+  docs/SUBMISSION_FORM.md:80: - A closer look at stage-based layouts, eye/hand tracking and optional hands-free step advancement (none of these are cl
+  docs/SUBMISSION_FORM.md:91: 6. Known scope: the app is verified in the official PICO Emulator and was not tested on a physical PICO headset. It deli
+  docs/demo_captions.srt:31: Honest scope: verified on the official PICO Emulator; no camera, passthrough or hand tracking claimed.
+  site/index.html:202: <li>No camera, passthrough, hand tracking, eye tracking or voice control.</li>
+
+=== PATTERN: passthrough (13) ===
+  README.md:31: Mise deliberately does **not** use the camera, passthrough, eye tracking or hand tracking. It is an honest Native Spatia
+  README.md:135: - **No passthrough, camera, hand tracking, eye tracking or scene understanding.** The spatial value is in multi-window c
+  docs/AI_DISCLOSURE.md:39: - No physical PICO headset was available. Mise does **not** claim passthrough, camera, hand tracking, eye tracking, voic
+  docs/ARCHITECTURE.md:83: - **No camera/passthrough/hand/eye tracking:** the app does not request permissions and cannot overclaim sensor features
+  docs/DEMO_SCRIPT.md:28: | 1:47–2:03 | Library or Totem, subtle slow push-in | Show the live app again; optionally show the Settings/About screen
+  docs/OWNER_UPLOAD_CHECKLIST.md:113: 6. Re-read your entry for accuracy: no claims of physical-device testing, passthrough, hand/eye tracking, voice control,
+  docs/SCREENSHOTS.md:3: All images in `docs/screenshots/` are **real captures of the Mise release APK running in the official PICO Emulator 6.3.
+  docs/SUBMISSION_FORM.md:91: 6. Known scope: the app is verified in the official PICO Emulator and was not tested on a physical PICO headset. It deli
+  docs/VERIFICATION.md:82: - The Windows-only PICO emulator path, physical PICO hardware, and any scenario requiring camera/passthrough/hand/eye tr
+  docs/demo_captions.srt:31: Honest scope: verified on the official PICO Emulator; no camera, passthrough or hand tracking claimed.
+  docs/reviews/opencode_architecture_review.md:14: A recipe + timer app is familiar, and without passthrough, hand/eye input, or scene understanding, Mise won't win on sen
+  docs/reviews/opencode_architecture_review.md:34: - Never claim passthrough, counter anchoring, voice/hands-free control, or hand/eye input—judges install and test the AP
+  site/index.html:202: <li>No camera, passthrough, hand tracking, eye tracking or voice control.</li>
+
+=== PATTERN: Settings/About (1) ===
+  docs/DEMO_SCRIPT.md:28: | 1:47–2:03 | Library or Totem, subtle slow push-in | Show the live app again; optionally show the Settings/About screen
+
+=== PATTERN: 27\.2 (2) ===
+  README.md:52: - macOS 14+ on Apple Silicon (official PICO Emulator requirement: M1 Pro or higher, 16 GB RAM, 32 GB free disk; verified
+  docs/VERIFICATION.md:11: | Host | Mac mini (M4, 24 GB RAM), macOS 27.2 |
+
+=== PATTERN: opencode_redteam_review (5) ===
+  docs/AGENTIC_WORKFLOW.md:77: 2. **Final red-team critique** ([transcript](reviews/opencode_redteam_review.md)). A last pass for disqualification risk
+  docs/AI_DISCLOSURE.md:18: | **opencode 1.4.0** with model **venice/gemini-4-neon**, variant **xhigh**, agent **plan** | Independent reviewer, used
+  docs/reviews/IMPLEMENTATION_NOTES.md:12: - Raw traces: [opencode_architecture_review.raw.log](opencode_architecture_review.raw.log), [opencode_redteam_review.raw
+  docs/reviews/IMPLEMENTATION_NOTES.md:13: - Distilled transcripts: [opencode_architecture_review.md](opencode_architecture_review.md), [opencode_redteam_review.md
+  docs/reviews/IMPLEMENTATION_NOTES.md:35: See [opencode_redteam_review.md](opencode_redteam_review.md) for the final critique and [the red-team section of this fi
+
+=== PATTERN: vibe-coded (1) ===
+  README.md:111: Mise was built in a closed, verifiable AI loop, not "vibe-coded and hoped for":
+
+=== PATTERN: ExampleInstrumentedTest (1) ===
+  app/src/androidTest/java/com/dawnclerk/mise/ExampleInstrumentedTest.kt:17: class ExampleInstrumentedTest {
+
+=== PATTERN: Tom[aá]s (6) ===
+  LICENSE:3: Copyright (c) 2026 Tomas Jan Gebhardt
+  README.md:152: Our original source, recipes and documentation are released under the [MIT License](LICENSE), copyright 2026 Tomas Jan G
+  README.md:154: Built for **Build with AI — PICO Space Program 2027**. Entrant: Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic; 
+  docs/AI_DISCLOSURE.md:4: **Entrant:** Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic (EU/EEA), 18+
+  docs/OWNER_UPLOAD_CHECKLIST.md:5: **Entrant:** Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic, 18+. Official rules list all EU member states as el
+  site/index.html:227: <p><strong>Mise</strong> · a spatial cooking copilot for PICO OS 6 · © 2026 Tomas Jan Gebhardt (Dawnclerk).</p>
+
+=== PATTERN: Dawnclerk (120) ===
+  README.md:77: adb shell am start -n com.dawnclerk.mise/.platform.LaunchActivity
+  README.md:101: - `app/src/main/java/com/dawnclerk/mise/model/` — recipe data and types.
+  README.md:102: - `app/src/main/java/com/dawnclerk/mise/logic/` — testable timer, scaling, step-navigation and focus logic.
+  README.md:103: - `app/src/main/java/com/dawnclerk/mise/state/MiseState.kt` — shared Compose snapshot state, ticker and chime callback.
+  README.md:104: - `app/src/main/java/com/dawnclerk/mise/content/` — Library, Cook Mode and Timer Totem UI/ECS scenes.
+  README.md:105: - `app/src/main/java/com/dawnclerk/mise/ui/MiseUi.kt` — warm editorial palette, cards, buttons, hover and progress primi
+  README.md:106: - `app/src/main/java/com/dawnclerk/mise/navigation/MiseWindows.kt` — container IDs and reusable tags.
+  README.md:107: - `app/src/test/java/com/dawnclerk/mise/` — 27 JUnit tests across four suites.
+  README.md:154: Built for **Build with AI — PICO Space Program 2027**. Entrant: Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic; 
+  app/build.gradle.kts:8: namespace = "com.dawnclerk.mise"
+  app/build.gradle.kts:12: applicationId = "com.dawnclerk.mise"
+  app/src/androidTest/java/com/dawnclerk/mise/ExampleInstrumentedTest.kt:1: package com.dawnclerk.mise
+  app/src/androidTest/java/com/dawnclerk/mise/ExampleInstrumentedTest.kt:22: assertEquals("com.dawnclerk.mise", appContext.packageName)
+  app/src/test/java/com/dawnclerk/mise/CookNavigatorTest.kt:1: package com.dawnclerk.mise
+  app/src/test/java/com/dawnclerk/mise/CookNavigatorTest.kt:3: import com.dawnclerk.mise.logic.CookNavigator
+
+=== PATTERN: Czech (4) ===
+  README.md:154: Built for **Build with AI — PICO Space Program 2027**. Entrant: Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic; 
+  docs/AI_DISCLOSURE.md:4: **Entrant:** Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic (EU/EEA), 18+
+  docs/OWNER_UPLOAD_CHECKLIST.md:5: **Entrant:** Tomas Jan Gebhardt (Dawnclerk), Prague, Czech Republic, 18+. Official rules list all EU member states as el
+  docs/OWNER_UPLOAD_CHECKLIST.md:30: 2. Confirm you are at least 18 and the age of majority in Czechia, resident in an eligible EU/EEA country, and not subje
+
+=== PATTERN: tommysBreakthroughs (13) ===
+  docs/DEMO_SCRIPT.md:45: - **github.com/tommysBreakthroughs/pico-mise · release v1.0.0**
+  docs/OWNER_UPLOAD_CHECKLIST.md:53: Recommended repository name: **`pico-mise`** under **`tommysBreakthroughs`**.
+  docs/OWNER_UPLOAD_CHECKLIST.md:62: git remote add origin git@github.com:tommysBreakthroughs/pico-mise.git
+  docs/SUBMISSION_FORM.md:95: - GitHub repository: `https://github.com/tommysBreakthroughs/pico-mise` (owner to create/push and verify)
+  docs/SUBMISSION_FORM.md:96: - APK release: `https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0` (owner to create and upload `dist/
+  site/config.js:4: repo: "https://github.com/tommysBreakthroughs/pico-mise",
+  site/config.js:5: release: "https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0",
+  site/index.html:29: <a class="btn btn-ghost btn-small" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">GitHub</a>
+  site/index.html:30: <a class="btn btn-small" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0"
+  site/index.html:42: <a class="btn" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0">Download 
+  site/index.html:43: <a class="btn btn-ghost" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">View the source</a>
+  site/index.html:218: <a class="btn" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0">Download 
+  site/index.html:219: <a class="btn btn-ghost" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">GitHub</a>
+
+→ Read docs/verification/emulator_install.txt
+→ Read docs/verification/emulator_controls_current.json [limit=50, offset=1]
+→ Read docs/verification/emulator_last_action.json
+
+$ sw_vers && node -v
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+v26.3.1
+
+$ python3 - <<'PY'
+text = """### 1. Verdict
+**CONDITIONAL** — App code, 27/27 tests, `dist/Mise-1.0.0.apk` (SHA-256 verified), MIT license, and emulator evidence meet rules, but 6 repo/doc defects must be fixed **before** `git init`/push (the repo must stay unchanged after submission).
+
+### 2. Top Issues (Severity + Quick Fix)
+
+1. **Internal "[internal-workspace]" leak [HIGH — Judge Optics]**
+   - `docs/AGENTIC_WORKFLOW.md:20,28` cites [other opportunity], [other opportunity], [other opportunity], `"strongest current [internal prioritization note]"`, `"few entrants relative to the [internal prioritization note]"`, and `--dir pico-mise`.
+   - **Fix:** Rewrite Section 1 to cover only PICO rules/eligibility/toolchain checks; change `--dir` to `pico-mise`.
+
+2. **`.gitignore` drops linked `.log` evidence & clone APK paths break [HIGH — Broken Evidence]**
+   - `.gitignore:9` (`*.log`) excludes `docs/verification/{emulator_smoke,testDebugUnitTest}.log` and `docs/reviews/*.raw.log` during `git add .`, creating 404s across `README.md`, `VERIFICATION.md`, and `IMPLEMENTATION_NOTES.md`. `.gitignore:16` (`*.apk`) excludes `dist/Mise-1.0.0.apk`, yet `README.md:76,86`, `VERIFICATION.md:74`, and `site/index.html:154` tell judges to run `dist/Mise-1.0.0.apk` from the repo.
+   - **Fix:** Add `!docs/verification/*.log` and `!docs/reviews/*.log` to `.gitignore` (or rename to `.txt`); point clone commands to the GitHub Release APK or `app/build/outputs/apk/release/app-release.apk`.
+
+3. **Broken Markdown links & unfinished placeholders [HIGH — Judge Quality]**
+   - `docs/SCREENSHOTS.md:14–22,33` has 11 broken relative links (`01_library.png`, `web/`, `../../site/`, `../../scripts/emulator_smoke.sh`, `../verification/`). `THIRD_PARTY_NOTICES.md:3` links `../LICENSE`. `AGENTIC_WORKFLOW.md:77` and `IMPLEMENTATION_NOTES.md:13,35,39` link missing `opencode_redteam_review.md` and leave `Review 2 outcome` blank.
+   - **Fix:** Fix paths in `SCREENSHOTS.md` (`screenshots/...`, `../site/`, `../scripts/...`, `verification/`) and `THIRD_PARTY_NOTICES.md` (`LICENSE`); save `docs/reviews/opencode_redteam_review.md` and complete `Review 2 outcome`.
+
+4. **Demo script overclaims unverified audio & nonexistent UI [HIGH — Overclaim]**
+   - `docs/DEMO_SCRIPT.md:25` and `demo_captions.srt:19` claim `"colour, readout and chime agree"`, though chime audibility is unverified (`VERIFICATION.md:81`) and `adb shell screenrecord` (line 12) records **no audio**. Line 28 references a nonexistent `"Settings/About screen"`.
+   - **Fix:** Delete `"Settings/About screen"`; either verify audible chime with desktop audio capture or drop `"and chime"` from caption #5. Record strictly from `dist/Mise-1.0.0.apk` (not debug, line 51).
+
+5. **Form omits coding model name & handoff text left in public files [MEDIUM — Compliance/Polish]**
+   - `docs/SUBMISSION_FORM.md:43` omits `deepseek-flash` (rules require listing AI models used). `README.md:9`, `AI_DISCLOSURE.md:6,43`, and `site/index.html:220` keep pre-submission handoff text (`"Nothing has been uploaded..."`, `"Owner checklist"` button). `README.md:124` cites `release-build.txt` for `assembleDebug` (not logged there).
+   - **Fix:** Add `deepseek-flash` to `SUBMISSION_FORM.md:43`; update handoff lines and remove the `Owner checklist` site button before committing; correct `README.md:124`.
+
+6. **Local paths leaked [LOW — Privacy/Portability]**
+   - `docs/screenshots/capture_sequence.sh:3–8` and `docs/reviews/opencode_architecture_review.raw.log:26,80` expose `$HOME` and `$PICO_CLI`.
+   - **Fix:** Use env vars in `capture_sequence.sh`; scrub `$HOME` from committed logs.
+
+### 3. Missing Deliverables & Checklist Gaps
+- **Repo-side:** `docs/reviews/opencode_redteam_review.md` + `Review 2 outcome`.
+- **Expected owner actions (in checklist):** PICO dev account, Discord, Devpost, public GitHub repo + `v1.0.0` Release APK, public <3:00 YouTube emulator demo with agentic-workflow explanation.
+- **Checklist gaps (`OWNER_UPLOAD_CHECKLIST.md`):** Add pre-commit steps to fix `.gitignore`, strip pre-submit banners before freezing the repo, and capture host audio (or drop chime caption) since `adb screenrecord` is silent.
+
+### 4. Do Not Claim or Select
+- **Do not select:** *Best Use of Frontier Models*, *Mobile/XR Port* categories, or *University Cup* (unless eligible). Enter only **Best Native Spatial SDK Track** + **Best Use of Agentic Workflow**.
+- **Do not claim:** headset testing; camera, passthrough, hand/eye tracking, voice/hands-free control (replace `"pointer/hand-ray"` in `README.md:27`, `SUBMISSION_FORM.md:89`, `DEMO_SCRIPT.md:10` with `"PICO OS pointer/ray"`); in-app frontier AI; verified chime audio (unless captured); Settings/About screen; state persistence; or store signing."""
+print("Words:", len(text.split()))
+PY
+Words: 530
+
+$ python3 - <<'PY'
+text = """### 1. Verdict
+**CONDITIONAL** — App code, 27/27 tests, `dist/Mise-1.0.0.apk` (SHA-256 verified), MIT license, and emulator evidence meet official rules, but 6 repo/doc defects must be fixed **before** `git init`/push (repo and APK must remain unchanged after submission).
+
+### 2. Top Issues (Severity + Quick Fix)
+
+1. **Internal "[internal-workspace]" leak [HIGH — Judge Optics]**
+   - `docs/AGENTIC_WORKFLOW.md:20,28` cites [other opportunity], [other opportunity], [other opportunity], `"strongest current [internal prioritization note]"`, `"few entrants relative to the [internal prioritization note]"`, and `--dir pico-mise`.
+   - **Fix:** Rewrite Section 1 to cover only PICO rules, eligibility, and toolchain validation; change `--dir` to `pico-mise`.
+
+2. **`.gitignore` drops linked `.log` evidence & clone APK commands fail [HIGH — Broken Evidence]**
+   - `.gitignore:9` (`*.log`) excludes `docs/verification/{emulator_smoke,testDebugUnitTest}.log` and `docs/reviews/*.raw.log` during `git add .`, creating 404s from `README.md`, `VERIFICATION.md`, and `IMPLEMENTATION_NOTES.md`. `.gitignore:16` (`*.apk`) excludes `dist/Mise-1.0.0.apk`, breaking clone commands in `README.md:76,86`, `VERIFICATION.md:74`, and `site/index.html:154`.
+   - **Fix:** Add `!docs/verification/*.log` and `!docs/reviews/*.log` to `.gitignore` (or rename to `.txt`); point judge commands to the GitHub Release APK or `app/build/outputs/apk/release/app-release.apk`.
+
+3. **Broken Markdown links & unfinished placeholders [HIGH — Judge Quality]**
+   - `docs/SCREENSHOTS.md:14–22,33` has 11 broken relative links (`01_library.png`, `web/`, `../../site/`, `../../scripts/emulator_smoke.sh`, `../verification/`). `THIRD_PARTY_NOTICES.md:3` links `../LICENSE`. `AGENTIC_WORKFLOW.md:77` and `IMPLEMENTATION_NOTES.md:13,35,39` link missing `opencode_redteam_review.md` and leave `Review 2 outcome` blank.
+   - **Fix:** Fix relative paths in `SCREENSHOTS.md` and `THIRD_PARTY_NOTICES.md` (`LICENSE`); save `docs/reviews/opencode_redteam_review.md` and complete `Review 2 outcome`.
+
+4. **Demo script overclaims unverified audio & nonexistent UI [HIGH — Overclaim]**
+   - `docs/DEMO_SCRIPT.md:25` and `demo_captions.srt:19` claim `"colour, readout and chime agree"`, yet chime audibility is unverified (`VERIFICATION.md:81`) and `adb shell screenrecord` (line 12) records no audio. Line 28 suggests showing a nonexistent `"Settings/About screen"`.
+   - **Fix:** Delete `"Settings/About screen"`; either verify audible chime with desktop audio capture or drop `"and chime"` from caption #5. Record only `dist/Mise-1.0.0.apk` (not debug, line 51).
+
+5. **Form omits coding model name & pre-submit banners remain [MEDIUM — Compliance/Polish]**
+   - `docs/SUBMISSION_FORM.md:43` omits `deepseek-flash` (form must state AI models used). `README.md:9`, `AI_DISCLOSURE.md:6,43`, and `site/index.html:220` retain unsubmitted handoff text (`"Nothing has been uploaded..."`, `"Owner checklist"` button). `README.md:124` cites `release-build.txt` for `assembleDebug` (not logged there).
+   - **Fix:** Add `deepseek-flash` to `SUBMISSION_FORM.md:43`; update handoff lines, remove the site's `Owner checklist` button before committing, and fix `README.md:124`.
+
+6. **Local paths leaked [LOW — Privacy/Portability]**
+   - `docs/screenshots/capture_sequence.sh:3–8` and `docs/reviews/opencode_architecture_review.raw.log:26,80` expose `$HOME` and `$PICO_CLI`.
+   - **Fix:** Use env vars in `capture_sequence.sh`; scrub `$HOME` from committed logs.
+
+### 3. Missing Deliverables & Checklist Gaps
+- **Repo-side:** `docs/reviews/opencode_redteam_review.md` and completed `Review 2 outcome`.
+- **Owner-only (covered by checklist):** PICO developer account, Discord, Devpost, public GitHub repo + `v1.0.0` Release APK, public <3:00 YouTube emulator demo explaining the agentic workflow.
+- **Checklist gaps (`OWNER_UPLOAD_CHECKLIST.md`):** Add pre-commit steps to fix `.gitignore`, remove handoff banners before repo freeze, and capture desktop audio (or remove chime caption) since `adb screenrecord` is silent.
+
+### 4. Must Not Claim or Select
+- **Do not select:** *Best Use of Frontier Models*, *Mobile/XR Port*, or *University Cup* (unless eligible). Enter only **Best Native Spatial SDK Track** + **Best Use of Agentic Workflow**.
+- **Do not claim:** headset testing; camera, passthrough, hand/eye tracking, or voice control (replace `"pointer/hand-ray"` in `README.md:27`, `SUBMISSION_FORM.md:89`, `DEMO_SCRIPT.md:10` with `"PICO OS pointer/ray"`); in-app frontier AI; audible chime (unless verified/recorded); Settings/About screen; state persistence; or store signing."""
+print("Whitespace words:", len(text.split()))
+import re
+print("Alpha/num tokens:", len(re.findall(r'\b\w+\b', text)))
+PY
+Whitespace words: 523
+Alpha/num tokens: 640
+

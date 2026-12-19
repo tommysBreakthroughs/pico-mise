@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+app
+build
+dist
+docs
+gradle
+gradlew
+gradlew.bat
+*.apk
+local.properties
+*.log

@@ -1,0 +1,3 @@
+package: com.dawnclerk.mise
+permission: com.dawnclerk.mise.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.dawnclerk.mise.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

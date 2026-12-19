@@ -1,0 +1,9 @@
+Mise unit test summary
+Date: 2026-12-19 (local)
+Command: ./gradlew testDebugUnitTest --rerun-tasks
+Result: BUILD SUCCESSFUL
+Totals: 27 tests, 0 failures, 0 errors, 0 skipped
+- CookNavigatorTest: 4
+- CookTimerTest: 9
+- RecipeCatalogTest: 5
+- RecipeScalerTest: 9

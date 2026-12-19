@@ -1,0 +1,573 @@
+
+> plan · gemini-4-neon
+
+✱ Glob "**/*" 100 matches
+→ Read docs/reviews/opencode_architecture_review.md
+→ Read app/src/main/java/com/dawnclerk/mise/Main.kt
+→ Read app/src/main/java/com/dawnclerk/mise/ui/MiseUi.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/TimerVolume.kt
+→ Read app/src/main/java/com/dawnclerk/mise/state/MiseState.kt
+→ Read app/src/main/java/com/dawnclerk/mise/navigation/MiseWindows.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/CookPage.kt
+→ Read app/src/main/java/com/dawnclerk/mise/content/HomePage.kt
+→ Read app/src/main/java/com/dawnclerk/mise/platform/SpatialApplication.kt
+→ Read gradle/libs.versions.toml
+→ Read app/build.gradle.kts
+→ Read app/src/main/AndroidManifest.xml
+→ Read app/src/main/java/com/dawnclerk/mise/logic/CookTimer.kt
+→ Read app/src/main/java/com/dawnclerk/mise/model/RecipeCatalog.kt
+→ Read app/src/main/java/com/dawnclerk/mise/platform/LaunchActivity.kt
+
+$ find ~/.gradle/caches -name "*pico*" -o -name "*spatial*" 2>/dev/null | grep -E "\.(jar|aar)$" | head -n 40
+→ Read settings.gradle.kts
+→ Read gradle.properties
+
+$ ls -la ~/.gradle/caches/modules-2/files-2.1/com.pico.spatial* 2>/dev/null || find ~/.gradle/caches/modules-2/files-2.1 -maxdepth 2 -iname "*pico*" 2>/dev/null
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial:
+total 0
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 bom
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.core:
+total 0
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 core
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.foundation:
+total 0
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 foundation
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.sense:
+total 0
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 sense
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.tracking:
+total 0
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 tracking
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.ui:
+total 0
+drwxr-xr-x@  11 tommy  staff   352 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 design
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 foundation
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 platform
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui-android
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui-graphics
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui-graphics-android
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui-text
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 ui-text-android
+
+$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.ui.foundation:
+total 0
+drwxr-xr-x@   4 tommy  staff   128 Dec 19 11:44 .
+drwxr-xr-x@ 120 tommy  staff  3840 Dec 19 11:54 ..
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 foundation
+drwxr-xr-x@   3 tommy  staff    96 Dec 19 11:44 foundation-android
+
+$ python3 -c '
+import glob, zipfile, subprocess, tempfile, os
+
+aars = glob.glob("$HOME/.gradle/caches/modules-2/files-2.1/com.pico.spatial.ui/*/*/*/*.aar")
+for a in sorted(aars):
+    print("=== AAR:", os.path.basename(a))
+    with zipfile.ZipFile(a) as z:
+        if "classes.jar" in z.namelist():
+            data = z.read("classes.jar")
+            import io
+            with zipfile.ZipFile(io.BytesIO(data)) as jz:
+                for n in sorted(jz.namelist()):
+                    if any(k in n for k in ["Placement", "Navigator", "WindowContainer", "Ornament", "Hover", "SpatialView", "Attachment", "Anchor", "Resize", "Stage"]):
+                        if "$" not in n or "Companion" in n:
+                            print("  ", n)
+'
+=== AAR: design-6.3.4.aar
+   com/pico/spatial/ui/design/DrawAnchorInfo.class
+   com/pico/spatial/ui/design/windows/SnackbarStateStageImpl.class
+   com/pico/spatial/ui/design/windows/SnackbarStateWindowContainerImpl.class
+   com/pico/spatial/ui/design/windows/SubwindowPlacement.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion$AlignEnd$2.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion$AlignStart$2.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion$Center$2.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion$ToEndOf$2.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion$ToStartOf$2.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement$Companion.class
+   com/pico/spatial/ui/design/windows/popup/HorizontalPlacement.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion$Above$2.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion$AlignBottom$2.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion$AlignTop$2.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion$Below$2.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion$Center$2.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement$Companion.class
+   com/pico/spatial/ui/design/windows/popup/VerticalPlacement.class
+=== AAR: foundation-6.3.4.aar
+   com/pico/spatial/ui/foundation/content/AttachmentPanelBuilder.class
+   com/pico/spatial/ui/foundation/content/AttachmentPanelBuilderImpl.class
+   com/pico/spatial/ui/foundation/content/AttachmentPanelComponentKt.class
+   com/pico/spatial/ui/foundation/content/AttachmentPanelStyle.class
+   com/pico/spatial/ui/foundation/content/AttachmentPanelStyleKt.class
+   com/pico/spatial/ui/foundation/content/SpatialUIAttachmentPanel.class
+   com/pico/spatial/ui/foundation/content/SpatialViewAttachments.class
+   com/pico/spatial/ui/foundation/content/SpatialViewAttachmentsImpl.class
+   com/pico/spatial/ui/foundation/content/SpatialViewKt.class
+   com/pico/spatial/ui/foundation/content/SpatialViewLifecycleObserverState.class
+   com/pico/spatial/ui/foundation/dsl/Placement$Companion.class
+   com/pico/spatial/ui/foundation/dsl/Placement.class
+   com/pico/spatial/ui/foundation/dsl/PlacementContext.class
+   com/pico/spatial/ui/foundation/dsl/PlacementContextImpl.class
+   com/pico/spatial/ui/foundation/dsl/PlacementKt.class
+   com/pico/spatial/ui/foundation/dsl/StageKt.class
+   com/pico/spatial/ui/foundation/dsl/WindowContainerKt.class
+   com/pico/spatial/ui/foundation/dsl/WindowContainerSize$Companion.class
+   com/pico/spatial/ui/foundation/dsl/WindowContainerSize.class
+   com/pico/spatial/ui/foundation/hover/BlockSpatialHoverEffectElement.class
+   com/pico/spatial/ui/foundation/hover/DisableSpatialHoverEffectKt.class
+   com/pico/spatial/ui/foundation/hover/DisableSpatialHoverEffectModifierNode.class
+   com/pico/spatial/ui/foundation/hover/DisabledSpatialHoverEffectElement.class
+   com/pico/spatial/ui/foundation/hover/HoverAnimationDefaults.class
+   com/pico/spatial/ui/foundation/hover/MaterialBlockSpatialHoverEffectElement.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverAnimation.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectContext.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectContextImpl.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectDslMarker.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroup$Behavior$Companion.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroup$Companion.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroup.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroupElement.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroupKt.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectGroupModifierNode.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectKt.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectModifierNodeImpl.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectRootScope.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectRootScopeImpl.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectScope.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectStyleElement.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectStyleKt.class
+   com/pico/spatial/ui/foundation/hover/SpatialHoverEffectStyleModifierNode.class
+   com/pico/spatial/ui/foundation/hover/SpatialMaterialHoverEffectKt.class
+   com/pico/spatial/ui/foundation/hover/SpatialMaterialHoverEffectModifierNodeImpl.class
+   com/pico/spatial/ui/foundation/hover/internal/nodes/ClipHoverEffect.class
+   com/pico/spatial/ui/foundation/hover/internal/nodes/SpatialHoverEffectNode.class
+=== AAR: platform-6.3.4.aar
+   com/pico/spatial/ui/platform/DefaultStageUpperLimbRenderModelManager.class
+   com/pico/spatial/ui/platform/SpatialViewPointManager.class
+   com/pico/spatial/ui/platform/StageImmersionListener.class
+   com/pico/spatial/ui/platform/StageImmersionManager.class
+   com/pico/spatial/ui/platform/StageImmersionManagerImpl.class
+   com/pico/spatial/ui/platform/StageUpperLimbRenderModelManager.class
+   com/pico/spatial/ui/platform/ability/StageParamsUpdater.class
+   com/pico/spatial/ui/platform/ability/StageParamsUpdaterKt.class
+   com/pico/spatial/ui/platform/containers/DefaultSpatialNavigator.class
+   com/pico/spatial/ui/platform/containers/OpenStageResult.class
+   com/pico/spatial/ui/platform/containers/SUIStage.class
+   com/pico/spatial/ui/platform/containers/SUIWindowContainer.class
+   com/pico/spatial/ui/platform/containers/SpatialNavigator.class
+   com/pico/spatial/ui/platform/containers/SpatialNavigatorKt.class
+   com/pico/spatial/ui/platform/containers/StageParamsKt.class
+   com/pico/spatial/ui/platform/containers/StageScope.class
+   com/pico/spatial/ui/platform/containers/StageScopeImpl.class
+   com/pico/spatial/ui/platform/containers/StageStyle.class
+   com/pico/spatial/ui/platform/containers/StageSurroundingsProperties.class
+   com/pico/spatial/ui/platform/containers/WindowContainerParamsUpdater.class
+   com/pico/spatial/ui/platform/containers/WindowContainerParamsUpdaterKt.class
+   com/pico/spatial/ui/platform/containers/WindowContainerScope.class
+   com/pico/spatial/ui/platform/containers/WindowContainerScopeImpl.class
+   com/pico/spatial/ui/platform/resize/ContainerResizeRestriction.class
+   com/pico/spatial/ui/platform/resize/ContainerResizeType$Companion$WhenMappings.class
+   com/pico/spatial/ui/platform/resize/ContainerResizeType$Companion.class
+   com/pico/spatial/ui/platform/resize/ContainerResizeType.class
+   com/pico/spatial/ui/platform/resize/WindowContainerConstraintsElement.class
+   com/pico/spatial/ui/platform/resize/WindowContainerConstraintsInfo.class
+   com/pico/spatial/ui/platform/resize/WindowContainerConstraintsNode.class
+   com/pico/spatial/ui/platform/resize/WindowContainerConstraintsScope.class
+   com/pico/spatial/ui/platform/resize/WindowContainerConstraintsScopeImpl.class
+   com/pico/spatial/ui/platform/resize/WindowContainerInfo.class
+   com/pico/spatial/ui/platform/resize/WindowContainerRootKt.class
+   com/pico/spatial/ui/platform/resize/WindowContainerRootMeasurePolicy$Companion.class
+   com/pico/spatial/ui/platform/resize/WindowContainerRootMeasurePolicy.class
+   com/pico/spatial/ui/platform/resize/WindowContainerRootMeasurePolicyKt.class
+   com/pico/spatial/ui/platform/resize/WindowContainerSizeController.class
+   com/pico/spatial/ui/platform/resize/WindowContainerSizeControllerImpl$Companion.class
+   com/pico/spatial/ui/platform/resize/WindowContainerSizeControllerImpl.class
+=== AAR: ui.aar
+   androidx/compose/ui/input/pointer/HoverIconModifierNode.class
+   androidx/compose/ui/input/pointer/PointerHoverIconModifierElement.class
+   androidx/compose/ui/input/pointer/PointerHoverIconModifierNode.class
+   androidx/compose/ui/input/pointer/StylusHoverIconModifierElement.class
+   androidx/compose/ui/input/pointer/StylusHoverIconModifierNode.class
+   androidx/compose/ui/layout/LookaheadCapablePlacementScope.class
+   androidx/compose/ui/layout/OuterPlacementScope.class
+   androidx/compose/ui/layout/PlacementScopeMarker.class
+   androidx/compose/ui/layout/SimplePlacementScope.class
+   androidx/compose/ui/node/MotionReferencePlacementDelegate.class
+   androidx/compose/ui/text/input/CursorAnchorInfoApi33Helper.class
+   androidx/compose/ui/text/input/CursorAnchorInfoApi34Helper.class
+   androidx/compose/ui/text/input/CursorAnchorInfoBuilder_androidKt.class
+   androidx/compose/ui/text/input/CursorAnchorInfoController.class
+   com/pico/spatial/ui/platform/FollowPopupAnchorTarget.class
+   com/pico/spatial/ui/platform/FollowPopupSession$OwnedLayerAnchorTarget$Companion$create$2$1.class
+   com/pico/spatial/ui/platform/FollowPopupSession$OwnedLayerAnchorTarget$Companion.class
+   com/pico/spatial/ui/platform/SpatialAnchorExt_androidKt.class
+   com/pico/spatial/ui/platform/SpatialViewExtend.class
+=== AAR: ui-graphics.aar
+   com/pico/spatial/ui/graphics/SpatialHoverStyle.class
+   com/pico/spatial/ui/graphics/SpatialHoverStyleKt.class
+=== AAR: ui-text.aar
+
+$ python3 -c '
+import glob, subprocess, os
+
+jars = glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*foundation-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*platform-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*design-6.3.4*/jars/classes.jar")
+print("JARS:", jars)
+cp = ":".join(jars)
+classes = [
+    "com.pico.spatial.ui.foundation.dsl.Placement",
+    "com.pico.spatial.ui.foundation.dsl.Placement$Companion",
+    "com.pico.spatial.ui.foundation.dsl.PlacementContext",
+    "com.pico.spatial.ui.foundation.dsl.WindowContainerKt",
+    "com.pico.spatial.ui.platform.containers.SpatialNavigator",
+    "com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt",
+]
+for c in classes:
+    print("===", c)
+    out = subprocess.run(["javap", "-cp", cp, c], capture_output=True, text=True)
+    print(out.stdout)
+'
+JARS: ['$HOME/.gradle/caches/8.13/transforms/df76fe221ca20c6e2503c364cb99f46f/transformed/foundation-6.3.4/jars/classes.jar', '$HOME/.gradle/caches/8.13/transforms/c531877ff4a5f19e3e8c760a38647ebd/transformed/foundation-6.3.4/jars/classes.jar', '$HOME/.gradle/caches/8.13/transforms/3da4540637443c4fb3c8871ecbf9b6cc/transformed/platform-6.3.4/jars/classes.jar', '$HOME/.gradle/caches/8.13/transforms/46b798fa331ff21542d0e241ae52cd0b/transformed/design-6.3.4/jars/classes.jar']
+=== com.pico.spatial.ui.foundation.dsl.Placement
+
+=== com.pico.spatial.ui.foundation.dsl.Placement$Companion
+
+=== com.pico.spatial.ui.foundation.dsl.PlacementContext
+
+=== com.pico.spatial.ui.foundation.dsl.WindowContainerKt
+
+=== com.pico.spatial.ui.platform.containers.SpatialNavigator
+
+=== com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt
+
+$ python3 -c '
+import glob, subprocess, shutil
+
+javap = shutil.which("javap") or glob.glob("/Applications/Android Studio.app/**/javap", recursive=True)[0]
+print("javap:", javap)
+jars = glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*foundation-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*platform-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*design-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*core-6.3.4*/jars/classes.jar")
+cp = ":".join(jars)
+classes = [
+    "com.pico.spatial.ui.foundation.dsl.Placement",
+    "com.pico.spatial.ui.foundation.dsl.Placement$Companion",
+    "com.pico.spatial.ui.foundation.dsl.PlacementContext",
+    "com.pico.spatial.ui.foundation.dsl.WindowContainerKt",
+    "com.pico.spatial.ui.platform.containers.SpatialNavigator",
+    "com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt",
+    "com.pico.spatial.ui.foundation.dsl.PlacementKt",
+]
+for c in classes:
+    print("===", c)
+    out = subprocess.run([javap, "-cp", cp, c], capture_output=True, text=True)
+    print(out.stdout or out.stderr)
+'
+javap: /usr/bin/javap
+=== com.pico.spatial.ui.foundation.dsl.Placement
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.foundation.dsl.Placement$Companion
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.foundation.dsl.PlacementContext
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.foundation.dsl.WindowContainerKt
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.platform.containers.SpatialNavigator
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+
+=== com.pico.spatial.ui.foundation.dsl.PlacementKt
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+$ python3 -c '
+import glob, subprocess
+
+candidates = glob.glob("/Applications/**/javap", recursive=True) + glob.glob("/opt/homebrew/**/javap", recursive=True) + glob.glob("/Library/Java/**/javap", recursive=True)
+print("candidates:", candidates)
+javap = candidates[0]
+jars = glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*foundation-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*platform-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*design-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*core-6.3.4*/jars/classes.jar")
+cp = ":".join(jars)
+classes = [
+    "com.pico.spatial.ui.foundation.dsl.Placement",
+    "com.pico.spatial.ui.foundation.dsl.Placement$Companion",
+    "com.pico.spatial.ui.foundation.dsl.PlacementContext",
+    "com.pico.spatial.ui.foundation.dsl.PlacementKt",
+    "com.pico.spatial.ui.foundation.dsl.WindowContainerKt",
+    "com.pico.spatial.ui.platform.containers.SpatialNavigator",
+    "com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt",
+]
+for c in classes:
+    print("===", c)
+    out = subprocess.run([javap, "-cp", cp, c], capture_output=True, text=True)
+    print(out.stdout or out.stderr)
+'
+candidates: ['/opt/homebrew/opt/openjdk@17/bin/javap', '/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin/javap', '/opt/homebrew/Cellar/openjdk@17/17.0.21.1/bin/javap', '/opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home/bin/javap']
+=== com.pico.spatial.ui.foundation.dsl.Placement
+Compiled from "Placement.kt"
+public final class com.pico.spatial.ui.foundation.dsl.Placement {
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Companion Companion;
+  public static final int $stable;
+  public final com.pico.spatial.ui.foundation.dsl.ContainerProxy getAnchorContainer$foundation_release();
+  public final com.pico.spatial.ui.foundation.dsl.Placement$Orientation getOrientation$foundation_release();
+  public final float getOffset-D9Ej5fM$foundation_release();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public com.pico.spatial.ui.foundation.dsl.Placement(com.pico.spatial.ui.foundation.dsl.ContainerProxy, com.pico.spatial.ui.foundation.dsl.Placement$Orientation, float, kotlin.jvm.internal.DefaultConstructorMarker);
+  public static final kotlin.jvm.functions.Function1 access$getDefault$cp();
+  public static final com.pico.spatial.ui.foundation.dsl.Placement access$getNone$cp();
+  static {};
+}
+
+=== com.pico.spatial.ui.foundation.dsl.Placement$Companion
+Compiled from "Placement.kt"
+public final class com.pico.spatial.ui.foundation.dsl.Placement$Companion {
+  public final kotlin.jvm.functions.Function1<com.pico.spatial.ui.foundation.dsl.PlacementContext, com.pico.spatial.ui.foundation.dsl.Placement> getDefault$foundation_release();
+  public final com.pico.spatial.ui.foundation.dsl.Placement none();
+  public final com.pico.spatial.ui.foundation.dsl.Placement top-3ABfNKs(com.pico.spatial.ui.foundation.dsl.ContainerProxy, float);
+  public static com.pico.spatial.ui.foundation.dsl.Placement top-3ABfNKs$default(com.pico.spatial.ui.foundation.dsl.Placement$Companion, com.pico.spatial.ui.foundation.dsl.ContainerProxy, float, int, java.lang.Object);
+  public final com.pico.spatial.ui.foundation.dsl.Placement bottom-3ABfNKs(com.pico.spatial.ui.foundation.dsl.ContainerProxy, float);
+  public static com.pico.spatial.ui.foundation.dsl.Placement bottom-3ABfNKs$default(com.pico.spatial.ui.foundation.dsl.Placement$Companion, com.pico.spatial.ui.foundation.dsl.ContainerProxy, float, int, java.lang.Object);
+  public final com.pico.spatial.ui.foundation.dsl.Placement left-3ABfNKs(com.pico.spatial.ui.foundation.dsl.ContainerProxy, float);
+  public static com.pico.spatial.ui.foundation.dsl.Placement left-3ABfNKs$default(com.pico.spatial.ui.foundation.dsl.Placement$Companion, com.pico.spatial.ui.foundation.dsl.ContainerProxy, float, int, java.lang.Object);
+  public final com.pico.spatial.ui.foundation.dsl.Placement right-3ABfNKs(com.pico.spatial.ui.foundation.dsl.ContainerProxy, float);
+  public static com.pico.spatial.ui.foundation.dsl.Placement right-3ABfNKs$default(com.pico.spatial.ui.foundation.dsl.Placement$Companion, com.pico.spatial.ui.foundation.dsl.ContainerProxy, float, int, java.lang.Object);
+  public final com.pico.spatial.ui.foundation.dsl.Placement placement-wH6b6FI(com.pico.spatial.ui.foundation.dsl.ContainerProxy, com.pico.spatial.ui.foundation.dsl.Placement$Orientation, float);
+  public static com.pico.spatial.ui.foundation.dsl.Placement placement-wH6b6FI$default(com.pico.spatial.ui.foundation.dsl.Placement$Companion, com.pico.spatial.ui.foundation.dsl.ContainerProxy, com.pico.spatial.ui.foundation.dsl.Placement$Orientation, float, int, java.lang.Object);
+  public com.pico.spatial.ui.foundation.dsl.Placement$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+=== com.pico.spatial.ui.foundation.dsl.PlacementContext
+Compiled from "Placement.kt"
+public interface com.pico.spatial.ui.foundation.dsl.PlacementContext {
+  public abstract java.util.List<com.pico.spatial.ui.foundation.dsl.ContainerProxy> getContainers();
+}
+
+=== com.pico.spatial.ui.foundation.dsl.PlacementKt
+Compiled from "Placement.kt"
+public final class com.pico.spatial.ui.foundation.dsl.PlacementKt {
+  public static final com.pico.spatial.core.container.PlacementConfiguration$Orientation toPackOrientation(com.pico.spatial.ui.foundation.dsl.Placement$Orientation);
+  public static final com.pico.spatial.ui.foundation.dsl.ContainerProxy toContainerProxy(com.pico.spatial.core.container.WindowContainerProxy);
+  public static final com.pico.spatial.core.container.PlacementConfiguration toPlacementConfiguration(com.pico.spatial.ui.foundation.dsl.Placement, androidx.compose.ui.unit.Density);
+}
+
+=== com.pico.spatial.ui.foundation.dsl.WindowContainerKt
+Compiled from "WindowContainer.kt"
+public final class com.pico.spatial.ui.foundation.dsl.WindowContainerKt {
+  public static final void DefaultWindowContainer(com.pico.spatial.ui.foundation.dsl.SpatialAppScope, kotlin.jvm.functions.Function3<? super com.pico.spatial.ui.platform.containers.WindowContainerScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>);
+  public static final void WindowContainer(com.pico.spatial.ui.foundation.dsl.SpatialAppScope, java.lang.String, com.pico.spatial.ui.foundation.dsl.Form, com.pico.spatial.ui.foundation.dsl.WindowContainerSize, com.pico.spatial.ui.platform.resize.ContainerResizeType, com.pico.spatial.ui.platform.resize.ContainerResizeRestriction, java.lang.Boolean, com.pico.spatial.ui.foundation.dsl.VolumeAlignment, com.pico.spatial.ui.platform.resize.VolumeBasePanelType, com.pico.spatial.ui.platform.resize.CaptionBarType, kotlin.jvm.functions.Function1<? super com.pico.spatial.ui.foundation.dsl.PlacementContext, com.pico.spatial.ui.foundation.dsl.Placement>, java.lang.Class<? extends androidx.activity.ComponentActivity>, com.pico.spatial.ui.foundation.dsl.WorldScale, kotlin.jvm.functions.Function3<? super com.pico.spatial.ui.platform.containers.WindowContainerScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>);
+  public static void WindowContainer$default(com.pico.spatial.ui.foundation.dsl.SpatialAppScope, java.lang.String, com.pico.spatial.ui.foundation.dsl.Form, com.pico.spatial.ui.foundation.dsl.WindowContainerSize, com.pico.spatial.ui.platform.resize.ContainerResizeType, com.pico.spatial.ui.platform.resize.ContainerResizeRestriction, java.lang.Boolean, com.pico.spatial.ui.foundation.dsl.VolumeAlignment, com.pico.spatial.ui.platform.resize.VolumeBasePanelType, com.pico.spatial.ui.platform.resize.CaptionBarType, kotlin.jvm.functions.Function1, java.lang.Class, com.pico.spatial.ui.foundation.dsl.WorldScale, kotlin.jvm.functions.Function3, int, java.lang.Object);
+  public static final void WindowContainer(com.pico.spatial.ui.foundation.dsl.SpatialAppScope, java.lang.String, com.pico.spatial.ui.foundation.dsl.Form, kotlin.jvm.functions.Function1<? super com.pico.spatial.ui.foundation.dsl.ContainerProperties, kotlin.Unit>, kotlin.jvm.functions.Function3<? super com.pico.spatial.ui.platform.containers.WindowContainerScope, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>);
+  public static void WindowContainer$default(com.pico.spatial.ui.foundation.dsl.SpatialAppScope, java.lang.String, com.pico.spatial.ui.foundation.dsl.Form, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, int, java.lang.Object);
+  public static final com.pico.spatial.core.container.Form toPackType(com.pico.spatial.ui.foundation.dsl.Form);
+}
+
+=== com.pico.spatial.ui.platform.containers.SpatialNavigator
+Compiled from "SpatialNavigator.kt"
+public interface com.pico.spatial.ui.platform.containers.SpatialNavigator {
+  public abstract void openWindowContainer(java.lang.String, java.lang.String, android.os.Bundle);
+  public abstract void closeWindowContainer(java.lang.String, java.lang.String);
+  public abstract void closeWindowContainer();
+  public abstract boolean minimizeWindowContainer(java.lang.String, java.lang.String);
+  public abstract boolean minimizeWindowContainer();
+  public abstract boolean restoreWindowContainer(java.lang.String, java.lang.String);
+  public abstract boolean restoreWindowContainer();
+  public abstract java.lang.Object openStage(java.lang.String, com.pico.spatial.ui.platform.containers.StageStyle, android.os.Bundle, com.pico.spatial.ui.platform.ability.UpperLimbRenderMode, kotlin.coroutines.Continuation<? super com.pico.spatial.ui.platform.containers.OpenStageResult>);
+  public abstract java.lang.Object closeStage(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+}
+
+=== com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt
+Compiled from "SpatialHoverEffect.kt"
+public final class com.pico.spatial.ui.foundation.hover.SpatialHoverEffectKt {
+  public static final java.lang.String TAG;
+  public static final androidx.compose.ui.Modifier spatialHoverEffect(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function2<? super com.pico.spatial.ui.foundation.hover.SpatialHoverEffectRootScope, ? super com.pico.spatial.ui.foundation.hover.SpatialHoverEffectContext, kotlin.Unit>);
+  public static final androidx.compose.foundation.shape.RoundedCornerShape getRectangleShape();
+  public static final boolean isSupportSpatialHoverEffect();
+  static {};
+}
+
+$ python3 -c '
+import glob, subprocess
+
+javap = "/opt/homebrew/opt/openjdk@17/bin/javap"
+jars = glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*foundation-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*platform-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*design-6.3.4*/jars/classes.jar") + \
+       glob.glob("$HOME/.gradle/caches/8.13/transforms/*/transformed/*core-6.3.4*/jars/classes.jar")
+cp = ":".join(jars)
+classes = [
+    "com.pico.spatial.ui.foundation.dsl.ContainerProxy",
+    "com.pico.spatial.ui.foundation.dsl.Placement$Orientation",
+    "com.pico.spatial.ui.foundation.dsl.ContainerProperties",
+    "com.pico.spatial.ui.platform.containers.WindowContainerScope",
+    "com.pico.spatial.ui.foundation.dsl.VolumeAlignment",
+    "com.pico.spatial.ui.platform.resize.VolumeBasePanelType",
+]
+for c in classes:
+    print("===", c)
+    out = subprocess.run([javap, "-cp", cp, c], capture_output=True, text=True)
+    print(out.stdout or out.stderr)
+'
+=== com.pico.spatial.ui.foundation.dsl.ContainerProxy
+Compiled from "Placement.kt"
+public final class com.pico.spatial.ui.foundation.dsl.ContainerProxy {
+  public static final int $stable;
+  public com.pico.spatial.ui.foundation.dsl.ContainerProxy(java.lang.String, java.lang.String, com.pico.spatial.core.container.SpatialContainerState, int);
+  public final java.lang.String getId();
+  public final java.lang.String getTag();
+  public final com.pico.spatial.core.container.SpatialContainerState getState();
+  public final int getContainerId$foundation_release();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  static {};
+}
+
+=== com.pico.spatial.ui.foundation.dsl.Placement$Orientation
+Compiled from "Placement.kt"
+public final class com.pico.spatial.ui.foundation.dsl.Placement$Orientation extends java.lang.Enum<com.pico.spatial.ui.foundation.dsl.Placement$Orientation> {
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Orientation None;
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Orientation Top;
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Orientation Bottom;
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Orientation Left;
+  public static final com.pico.spatial.ui.foundation.dsl.Placement$Orientation Right;
+  public static com.pico.spatial.ui.foundation.dsl.Placement$Orientation[] values();
+  public static com.pico.spatial.ui.foundation.dsl.Placement$Orientation valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.pico.spatial.ui.foundation.dsl.Placement$Orientation> getEntries();
+  static {};
+}
+
+=== com.pico.spatial.ui.foundation.dsl.ContainerProperties
+Compiled from "WindowContainerProperties.kt"
+public interface com.pico.spatial.ui.foundation.dsl.ContainerProperties {
+  public abstract com.pico.spatial.ui.foundation.dsl.WindowContainerSize getDefaultSize();
+  public abstract void setDefaultSize(com.pico.spatial.ui.foundation.dsl.WindowContainerSize);
+  public abstract com.pico.spatial.ui.platform.resize.ContainerResizeType getResizeType();
+  public abstract void setResizeType(com.pico.spatial.ui.platform.resize.ContainerResizeType);
+  public abstract com.pico.spatial.ui.platform.resize.ContainerResizeRestriction getDefaultResizeRestriction();
+  public abstract void setDefaultResizeRestriction(com.pico.spatial.ui.platform.resize.ContainerResizeRestriction);
+  public abstract java.lang.Boolean getEnableMaterialBackground();
+  public abstract void setEnableMaterialBackground(java.lang.Boolean);
+  public abstract com.pico.spatial.ui.foundation.dsl.VolumeAlignment getVolumeAlignment();
+  public abstract void setVolumeAlignment(com.pico.spatial.ui.foundation.dsl.VolumeAlignment);
+  public abstract com.pico.spatial.ui.platform.resize.VolumeBasePanelType getDefaultVolumeBasePanelType();
+  public abstract void setDefaultVolumeBasePanelType(com.pico.spatial.ui.platform.resize.VolumeBasePanelType);
+  public abstract com.pico.spatial.ui.platform.resize.CaptionBarType getDefaultCaptionBarType();
+  public abstract void setDefaultCaptionBarType(com.pico.spatial.ui.platform.resize.CaptionBarType);
+  public abstract kotlin.jvm.functions.Function1<com.pico.spatial.ui.foundation.dsl.PlacementContext, com.pico.spatial.ui.foundation.dsl.Placement> getPlacement();
+  public abstract void setPlacement(kotlin.jvm.functions.Function1<? super com.pico.spatial.ui.foundation.dsl.PlacementContext, com.pico.spatial.ui.foundation.dsl.Placement>);
+  public abstract java.lang.Class<? extends androidx.activity.ComponentActivity> getTargetActivity();
+  public abstract void setTargetActivity(java.lang.Class<? extends androidx.activity.ComponentActivity>);
+  public abstract com.pico.spatial.ui.foundation.dsl.WorldScale getWorldScale();
+  public abstract void setWorldScale(com.pico.spatial.ui.foundation.dsl.WorldScale);
+}
+
+=== com.pico.spatial.ui.platform.containers.WindowContainerScope
+Compiled from "SpatialContainerScope.kt"
+public interface com.pico.spatial.ui.platform.containers.WindowContainerScope extends com.pico.spatial.ui.platform.containers.SpatialContainerScope,com.pico.spatial.ui.platform.resize.WindowContainerConstraintsScope {
+}
+
+=== com.pico.spatial.ui.foundation.dsl.VolumeAlignment
+Compiled from "VolumeAlignment.kt"
+public final class com.pico.spatial.ui.foundation.dsl.VolumeAlignment extends java.lang.Enum<com.pico.spatial.ui.foundation.dsl.VolumeAlignment> {
+  public static final com.pico.spatial.ui.foundation.dsl.VolumeAlignment Gravity;
+  public static final com.pico.spatial.ui.foundation.dsl.VolumeAlignment Tilted;
+  public final com.pico.spatial.core.container.VolumeAlignment convertToPackType$foundation_release();
+  public static com.pico.spatial.ui.foundation.dsl.VolumeAlignment[] values();
+  public static com.pico.spatial.ui.foundation.dsl.VolumeAlignment valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.pico.spatial.ui.foundation.dsl.VolumeAlignment> getEntries();
+  static {};
+}
+
+=== com.pico.spatial.ui.platform.resize.VolumeBasePanelType
+Compiled from "VolumeBasePanelType.kt"
+public final class com.pico.spatial.ui.platform.resize.VolumeBasePanelType extends java.lang.Enum<com.pico.spatial.ui.platform.resize.VolumeBasePanelType> {
+  public static final com.pico.spatial.ui.platform.resize.VolumeBasePanelType Default;
+  public static final com.pico.spatial.ui.platform.resize.VolumeBasePanelType None;
+  public final int getValue$platform_release();
+  public final com.pico.spatial.core.container.VolumeBasePanelType convertToPackType$platform_release();
+  public static com.pico.spatial.ui.platform.resize.VolumeBasePanelType[] values();
+  public static com.pico.spatial.ui.platform.resize.VolumeBasePanelType valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.pico.spatial.ui.platform.resize.VolumeBasePanelType> getEntries();
+  static {};
+}
+
+→ Read app/src/test/java/com/dawnclerk/mise/ExampleUnitTest.kt
+→ Read app/src/test/java/com/dawnclerk/mise/CookTimerTest.kt
+→ Read app/src/main/java/com/dawnclerk/mise/logic/RecipeScaler.kt
+→ Read app/src/main/java/com/dawnclerk/mise/logic/CookNavigator.kt
+✱ Glob "*.md" 1 match
+### Critique Against Official Criteria (25% each)
+
+**1. Innovation & Creativity — Strongest Honest Angle (a)**
+A recipe + timer app is familiar, and without passthrough, hand/eye input, or scene understanding, Mise won't win on sensor novelty. Your strongest honest angle is **ambient physicalization of time across a decoupled spatial workbench**: separating prep/scaling (Library), high-legibility execution (Cook Mode), and peripheral urgency (Volumetric Timer Totem whose PBR color, counter-rotating shell, and orbiting satellites encode urgency without tab-switching). Pitch *calm spatial ergonomics*, not AR kitchen overlays.
+
+**2. Spatial Experience Design — Fixing Window Overlap (b)**
+Stacking Cook Mode and a transparent `1000dp³` Timer volume directly over a `1440×860dp` Library makes Mise feel like cluttered 2D modals—your biggest scoring risk.
+- **Do:** Add SDK 6.3.4 `Placement` (`Placement.right(...)` / `Placement.top(...)` via `PlacementContext.containers` in `Main.kt`) and tighten default sizes (`Library` ~`1120×740dp` in `AndroidManifest.xml`, `Cook` ~`920×720dp`, `Timer` ~`720×520×520dp`). Anchor `COOK` right of `LIBRARY` and `TIMER` right/above `COOK` (fallback `LIBRARY`) for an unobstructed spatial triptych.
+- **Keep:** All three container forms (Planar + Planar + Volumetric is your spatial differentiator).
+- **Skip:** Stage-only `minimizeWindowContainer()`.
+- **Add:** SDK `spatialHoverEffect` on `MiseButton`/`RecipeRow` for native PICO ray/pointer feedback.
+
+**3. Technical Implementation — Highest-Leverage Polish (c)**
+Your pure-Kotlin logic (`CookTimer`, `RecipeScaler`, `CookNavigator`) and multi-window Compose snapshot sync are credible. Three targeted fixes will stand out to PICO engineers reviewing code/APK:
+- **Ticker & 3D smoothness:** `MiseState.ensureTicker()` ticks every 250 ms even when zero timers are running (wasting recompositions across all three windows), while 250 ms steps make `TimerVolume`'s satellites stutter at 4 Hz on video. Gate the ticker when idle, cache entity/material refs instead of `.find` per update, and drive smooth 30–60 fps orbit from frame time while active.
+- **Remove template leftovers:** Delete `ExampleUnitTest.kt` (`2+2=4`), unused `assets/box.usdz`, `res/drawable/sci_fi_box.xml`, and unused `spatial-ui-sense`/`spatial-ui-tracking` deps in `app/build.gradle.kts`.
+- **Surface multi-timer priority:** Show a compact `1 of N timers` badge in `TimerPanel` (and add `MiseState` tests) so `TimerFocus` urgency switching is visibly provable.
+
+**4. Polish & Presentation — Agentic Workflow & Demo Video (d)**
+- **Best Use of Agentic Workflow:** Avoid generic "AI wrote the code" claims. Document a **verifiable closed-loop workflow**: pure-Kotlin domain + JUnit test generation, PICO CLI/Gradle build + emulator install/screenshot verification, and automated architecture/SDK review loops (e.g., verifying `Placement` vs. stage-only minimize). Include a concise workflow diagram and exact CLI commands in Devpost/README.
+- **Demo Video (60–90 s, real emulator capture):** Show the non-overlapping 3-window triptych upfront: select recipe → scale servings → open Cook Mode beside Library → start a 30 s step timer → show Timer Totem shift amber → urgent coral → finished chime, plus a competing quick timer demonstrating `TimerFocus`. Tight captions + real chime beat rushed voiceover.
+
+### Risks & Overclaims (e)
+- Never claim passthrough, counter anchoring, voice/hands-free control, or hand/eye input—judges install and test the APK.
+- Don't cite "27 tests" while `ExampleUnitTest` remains.
+- Verify `app-release.apk` installs cleanly on a fresh emulator via `adb install` and `ToneGenerator` (`STREAM_ALARM`) is audible in emulator capture.
+
+### Top 5 Prioritized Recommendations
+1. **Add `Placement` layout + right-size all 3 windows** (`Main.kt`, `AndroidManifest.xml`) — removes overlap clutter and creates a true spatial workbench. *(45–60 min)*
+2. **Gate idle ticker + smooth `TimerVolume` 3D orbit + multi-timer badge** (`MiseState.kt`, `TimerVolume.kt`) — fixes idle recompositions and 4 Hz video stutter. *(45–60 min)*
+3. **Add `spatialHoverEffect` to interactive controls** (`MiseUi.kt`, `HomePage.kt`) — native PICO pointer polish. *(25–30 min)*
+4. **Strip template leftovers & unused SDK deps; add `MiseState` tests** (`ExampleUnitTest`, `box.usdz`, `sci_fi_box.xml`, `build.gradle.kts`). *(20–30 min)*
+5. **Capture 75 s captioned emulator demo + write verifiable Agentic Workflow section** (CLI loop, test proof, clean APK check). *(60–90 min)*
+
+### Positioning Statement
+> **Mise** turns cooking into a calm, multi-window spatial workbench on PICO—pairing scaled prep and large-type step cards with a live-synced volumetric Timer Totem that makes kitchen urgency glanceable in 3D space.

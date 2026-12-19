@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17120F">
+  <title>Mise — spatial cooking copilot for PICO OS 6</title>
+  <meta name="description" content="Mise is a calm, multi-window cooking workbench for PICO OS 6 with a live volumetric Timer Totem. Native Spatial SDK app, emulator-tested, with 27 passing tests.">
+  <meta property="og:title" content="Mise — spatial cooking copilot">
+  <meta property="og:description" content="A calm, multi-window cooking workbench for PICO OS 6 with a live 3D Timer Totem.">
+  <meta property="og:image" content="assets/05_timer_totem_multi.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Mise home"><span class="brand-dot"></span> Mise</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#how">How it works</a>
+        <a href="#verification">Verification</a>
+        <a href="#build">Build trail</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-small" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">GitHub</a>
+        <a class="btn btn-small" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Build with AI · PICO Space Program 2027</p>
+        <h1>Cook with your hands.<br><em>Think in space.</em></h1>
+        <p class="lede">Mise is a calm, multi-window cooking workbench for PICO OS 6. Prep and scaling stay in the Library, the current step fills Cook Mode, and a live <strong>3D Timer Totem</strong> keeps time visible as an object in the room.</p>
+        <div class="hero-actions">
+          <a class="btn" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0">Download the APK</a>
+          <a class="btn btn-ghost" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">View the source</a>
+          <a class="btn btn-ghost" data-link="video" data-video-wrap hidden>Watch the demo</a>
+        </div>
+        <ul class="hero-facts" aria-label="Project facts">
+          <li>Kotlin · PICO Spatial SDK 6.3.4</li>
+          <li>Native Spatial SDK track</li>
+          <li>Verified in the official PICO Emulator</li>
+          <li>Offline · no API keys</li>
+        </ul>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/05_timer_totem_multi.jpg" alt="The Mise Timer Totem floating in front of Cook Mode in the PICO Emulator, with two timers active and the 3D cubes in coral." width="1600" height="1598">
+        <figcaption><span class="live-dot" aria-hidden="true"></span> Real PICO Emulator capture · two timers active, focus on the urgent one</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section" aria-labelledby="idea-title">
+      <p class="eyebrow">The idea</p>
+      <h2 id="idea-title">Three places for one meal</h2>
+      <p class="section-lede">Cooking is not one screen of information. Mise gives each part of the job its own spatial container, then keeps them in sync through one shared state.</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🍋</div>
+          <h3>Library <span>planar</span></h3>
+          <p>Eight original recipes, ingredient scaling from 1 to 12 servings, fractions that read like a kitchen, onboarding and a live timer pill.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🍳</div>
+          <h3>Cook Mode <span>planar</span></h3>
+          <p>One large instruction at a time, a progress bar, real timed steps with pause/resume/restart/clear, and a completion screen.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">⏱</div>
+          <h3>Timer Totem <span>volumetric</span></h3>
+          <p>PBR core and glass shell cubes, three orbiting satellites and a floating AttachmentPanel. Colour, spin and orbit follow urgency.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="screenshots" aria-labelledby="shots-title">
+      <p class="eyebrow">Screenshots</p>
+      <h2 id="shots-title">A real release build, running in the emulator</h2>
+      <p class="section-lede">No mockups. These captures show the release APK in the official PICO Emulator 6.3.1, including the built-in room scene that the PICO OS provides.</p>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="assets/02_library_scaled.jpg" alt="Mise library with Lemon Orzo with Peas selected and servings scaled to four." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>Library.</strong> Scaling to four servings updates every ingredient and the recipe row.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/03_cook_mode.jpg" alt="Cook Mode showing step 1 of 5 with a progress bar and a start timer button." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>Cook Mode.</strong> One large instruction, progress, and a real timed step.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/05_timer_totem_multi.jpg" alt="The volumetric Timer Totem floating over Cook Mode with two active timers." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>Timer Totem.</strong> Two active timers; focus follows the most urgent, and the 3D object turns coral.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/06_timer_totem_finished.jpg" alt="Finished Timer Totem showing 0:00 and Time is up in coral." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>Time is up.</strong> The finished state is coral, 0:00 and "Time is up"; the completion-chime code path is wired but audibility was not independently verified.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/04_cook_timer_running.jpg" alt="Cook Mode with a 30 second step timer running and a timer pill in the header." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>One shared clock.</strong> The step timer appears in the Cook header and updates the Totem and Library.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/07_cook_done.jpg" alt="Completion screen saying Dinner is served for Lemon Orzo with Peas." loading="lazy" width="1600" height="1598">
+          <figcaption><strong>Dinner is served.</strong> All five steps lead to a calm completion screen.</figcaption>
+        </figure>
+      </div>
+      <p class="fineprint">Full-resolution captures, capture conditions and the APK hash are in the repository under <a data-doc="docs/SCREENSHOTS.md" href="#screenshots">docs/SCREENSHOTS.md</a>.</p>
+    </section>
+
+    <section class="shell section" id="how" aria-labelledby="how-title">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Architecture</p>
+          <h2 id="how-title">One state. Three windows. Real 3D.</h2>
+          <p>A single <code>MiseState</code> object holds the selected recipe, per-recipe servings, cook step, timers, onboarding and the chime callback. Compose snapshot state keeps the planar Library, the planar Cook Mode and the volumetric Timer Totem in sync.</p>
+          <p>The clock ticks only while a timer is running. Pure-Kotlin <code>CookTimer</code>, <code>RecipeScaler</code>, <code>CookNavigator</code> and <code>TimerFocus</code> are tested on the JVM; the UI and 3D scene are thin layers over them.</p>
+          <ul class="check-list">
+            <li><strong>PICO Spatial SDK 6.3.4</strong> · DefaultWindowContainer, WindowContainer, SpatialView, AttachmentPanel, spatialHoverEffect</li>
+            <li><strong>ECS + PBR</strong> · ModelEntity, TransformComponent, ModelComponent, PhysicallyBasedMaterial</li>
+            <li><strong>Native sound</strong> · ToneGenerator chime path when a timer reaches zero (audibility not independently verified)</li>
+            <li><strong>Privacy by construction</strong> · no network, camera, microphone or location permission in the app</li>
+          </ul>
+        </div>
+        <figure class="arch-figure">
+          <img src="assets/architecture.png" alt="Architecture diagram: three container cards connected to a shared MiseState, pure Kotlin domain, PICO SDK APIs and a verifiable agentic build loop." loading="lazy" width="2400" height="1530">
+          <figcaption><a data-doc="docs/ARCHITECTURE.md" href="#how">Read the architecture notes</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell section" id="verification" aria-labelledby="verification-title">
+      <p class="eyebrow">Verification</p>
+      <h2 id="verification-title">Tested, captured, smoke-checked</h2>
+      <div class="stats">
+        <div class="stat"><strong>27/27</strong><span>JUnit tests passing</span></div>
+        <div class="stat"><strong>6.3.1</strong><span>Official PICO Emulator version</span></div>
+        <div class="stat"><strong>3</strong><span>Linked spatial containers</span></div>
+        <div class="stat"><strong>0</strong><span>Network permissions requested</span></div>
+      </div>
+      <div class="proof-grid">
+        <div class="proof">
+          <h3>Build</h3>
+          <pre><code>./gradlew testDebugUnitTest assembleRelease
+# 27 tests, 0 failures
+# release APK built for API 35</code></pre>
+        </div>
+        <div class="proof">
+          <h3>Emulator smoke test</h3>
+          <pre><code>scripts/emulator_smoke.sh Mise-1.0.0.apk
+# Library -> Cook Mode -> Timer Totem
+# quick timer -> step timer -> close paths
+# SMOKE TEST PASSED</code></pre>
+        </div>
+      </div>
+      <p class="fineprint">Evidence, including the release-APK smoke log, test summary and screenshots, is in the repository under <a data-doc="docs/VERIFICATION.md" href="#verification">docs/VERIFICATION.md</a>.</p>
+    </section>
+
+    <section class="shell section" id="build" aria-labelledby="build-title">
+      <div class="callout">
+        <div>
+          <p class="eyebrow">Agentic workflow</p>
+          <h2 id="build-title">Built in a loop, not one shot</h2>
+          <p>PICO CLI scaffolded the project and drove the emulator. A DeepSeek Harness AI coding agent implemented the app, tests and docs. Every step was checked with Gradle, PICO CLI's semantic controls and a repeatable smoke test. An opencode architecture review and a final red-team pass critiqued the work against the official PICO judging criteria; adopted and rejected recommendations are recorded in the repository.</p>
+          <div class="actions">
+            <a class="btn btn-ghost btn-small" data-doc="docs/AGENTIC_WORKFLOW.md" href="#build">Agentic workflow notes</a>
+            <a class="btn btn-ghost btn-small" data-doc="docs/AI_DISCLOSURE.md" href="#build">AI disclosure</a>
+            <a class="btn btn-ghost btn-small" data-doc="docs/reviews/IMPLEMENTATION_NOTES.md" href="#build">What the reviews changed</a>
+          </div>
+        </div>
+        <div class="loop" aria-label="Agentic build loop">
+          <span>PICO CLI scaffold</span><i aria-hidden="true">→</i>
+          <span>Kotlin + Compose/ECS</span><i aria-hidden="true">→</i>
+          <span>Gradle + 27 tests</span><i aria-hidden="true">→</i>
+          <span>Emulator query + action</span><i aria-hidden="true">→</i>
+          <span>opencode review + red team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" aria-labelledby="scope-title">
+      <p class="eyebrow">Honest scope</p>
+      <h2 id="scope-title">What Mise does — and does not — claim</h2>
+      <div class="scope-grid">
+        <div class="scope ok">
+          <h3>Verified</h3>
+          <ul>
+            <li>Release APK installs and launches in the official PICO Emulator.</li>
+            <li>Library, Cook Mode and volumetric Timer Totem work together through one state.</li>
+            <li>27 unit tests; automated emulator smoke test passes.</li>
+            <li>No network, accounts, API keys or paid services inside the app.</li>
+          </ul>
+        </div>
+        <div class="scope no">
+          <h3>Not claimed</h3>
+          <ul>
+            <li>No physical PICO headset testing was possible in this environment.</li>
+            <li>No camera, passthrough, hand tracking, eye tracking or voice control.</li>
+            <li>No in-app frontier LLM; the AI story is the agentic build workflow.</li>
+            <li>Session state is in memory, not persisted across app restarts.</li>
+            <li>The completion-chime code path exists, but its audibility was not independently verified.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fineprint">Mise is a hackathon project for the PICO Space Program 2027, built in December 2026. The official PICO Emulator's room scene is shown in the captures; Mise itself does not access the camera.</p>
+    </section>
+
+    <section class="shell section final" aria-labelledby="final-title">
+      <div>
+        <p class="eyebrow">Mise · PICO Space Program 2027</p>
+        <h2 id="final-title">A calmer way to cook in space.</h2>
+        <p class="section-lede">Native Spatial SDK track · Best Use of Agentic Workflow. The app is a PICO OS 6 APK; this page is only the project's field guide.</p>
+      </div>
+      <div class="final-actions">
+        <a class="btn" data-link="release" href="https://github.com/tommysBreakthroughs/pico-mise/releases/tag/v1.0.0">Download APK</a>
+        <a class="btn btn-ghost" data-link="repo" href="https://github.com/tommysBreakthroughs/pico-mise">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p><strong>Mise</strong> · a spatial cooking copilot for PICO OS 6 · © 2026 Tomas Jan Gebhardt (Dawnclerk).</p>
+      <p>Project code is MIT licensed. PICO, PICO OS and PICO Spatial SDK are trademarks and products of their respective owner. This is an independent hackathon project, not an official PICO product.</p>
+    </div>
+  </footer>
+</body>
+</html>

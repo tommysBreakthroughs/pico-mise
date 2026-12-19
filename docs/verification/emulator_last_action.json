@@ -1,0 +1,26 @@
+{
+  "tool_name": "interact.perform",
+  "tool_status": "SUCCESS",
+  "summary": "interact.perform result.",
+  "data": {
+    "nodeId": "n_RJvv5bfeloWVpOtkH3MnJ4Kb",
+    "actionId": 16,
+    "targetWindowId": 102,
+    "beforeEventSequence": 2824285,
+    "afterEventSequence": 2824290,
+    "published": true,
+    "performed": true,
+    "changed": false,
+    "verified": false,
+    "changeKind": "none",
+    "refreshRecommended": false,
+    "event": null,
+    "operationId": "87072f8b-b356-42d2-a7fa-a5ce875a4eeb"
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

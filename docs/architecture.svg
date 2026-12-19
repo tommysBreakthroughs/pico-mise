@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020" role="img" aria-labelledby="title desc">
+  <title id="title">Mise architecture</title>
+  <desc id="desc">Architecture of Mise, a spatial cooking copilot built on the PICO Spatial SDK 6.3.4. Three spatial containers share one Compose state object, pure Kotlin domain logic and a 27-test suite, built and checked through PICO CLI and the PICO Emulator. The agentic build loop uses PICO CLI, Gradle, the emulator, semantic interactions, smoke tests and opencode reviews.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F1B249"/>
+    </marker>
+    <style>
+      .bg { fill: #17120F; }
+      .card { fill: #241B15; stroke: #3D2D22; stroke-width: 2; }
+      .band { fill: #1E1712; stroke: #3D2D22; stroke-width: 2; }
+      .state { fill: #2C211A; stroke: #F1B249; stroke-width: 2.5; }
+      .label { fill: #F1B249; font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2px; }
+      .title { fill: #F8EEE0; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 700; }
+      .brand { fill: #F8EEE0; font-family: Georgia, 'Times New Roman', serif; font-size: 46px; font-weight: 700; letter-spacing: 1px; }
+      .sub { fill: #B9A794; font-family: Helvetica, Arial, sans-serif; font-size: 18px; }
+      .body { fill: #F8EEE0; font-family: Helvetica, Arial, sans-serif; font-size: 15.5px; }
+      .muted { fill: #B9A794; font-family: Helvetica, Arial, sans-serif; font-size: 14px; }
+      .chip { fill: #2C211A; stroke: #5A4230; stroke-width: 1.5; }
+      .chip-text { fill: #F8EEE0; font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; }
+      .amber { fill: #F1B249; }
+      .line { stroke: #F1B249; stroke-width: 3; fill: none; }
+      .dim { opacity: 0.72; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1020"/>
+
+  <text class="brand" x="70" y="72">Mise</text>
+  <text class="sub" x="70" y="102">Spatial cooking copilot · Kotlin · PICO Spatial SDK 6.3.4 · Native Spatial SDK track</text>
+
+  <!-- ===== Spatial containers ===== -->
+  <rect class="card" x="70" y="150" width="460" height="215" rx="24"/>
+  <text class="label" x="94" y="188">LIBRARY</text>
+  <text class="title" x="94" y="224">Planar · default window</text>
+  <text class="body" x="94" y="262">• 8 original recipes with tags and tips</text>
+  <text class="body" x="94" y="290">• Ingredient scaling from 1 to 12 servings</text>
+  <text class="body" x="94" y="318">• Onboarding plus a cross-window timer pill</text>
+  <text class="body" x="94" y="346">• Spatial hover plus pointer activation</text>
+
+  <rect class="card" x="570" y="150" width="460" height="215" rx="24"/>
+  <text class="label" x="594" y="188">COOK MODE</text>
+  <text class="title" x="594" y="224">Planar · step guide</text>
+  <text class="body" x="594" y="262">• Steps, progress and completion screen</text>
+  <text class="body" x="594" y="290">• Real timed steps with pause and restart</text>
+  <text class="body" x="594" y="318">• Focus timer pill in the header</text>
+  <text class="body" x="594" y="346">• Cook again or return to the library</text>
+
+  <rect class="card" x="1070" y="150" width="460" height="215" rx="24"/>
+  <text class="label" x="1094" y="188">TIMER TOTEM</text>
+  <text class="title" x="1094" y="224">Volumetric · 3D timer</text>
+  <text class="body" x="1094" y="262">• ECS core cube, glass shell, three satellites</text>
+  <text class="body" x="1094" y="290">• PBR colour and spin follow timer urgency</text>
+  <text class="body" x="1094" y="318">• AttachmentPanel readout and quick timers</text>
+  <text class="body" x="1094" y="346">• Native chime when a timer reaches zero</text>
+
+  <!-- arrows to state -->
+  <path class="line" d="M300 369 L300 414" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M800 369 L800 414" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M1300 369 L1300 414" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- ===== Shared state ===== -->
+  <rect class="state" x="70" y="420" width="1460" height="150" rx="24"/>
+  <text class="title" x="98" y="462">MiseState — one shared source of truth</text>
+  <text class="body" x="98" y="502">selected recipe · per-recipe servings · cook step · timer list · welcome / onboarding · chime callback</text>
+  <text class="muted" x="98" y="532">Compose snapshot state · 10 Hz ticker only while a timer runs · focus = most urgent running timer, then paused, then finished</text>
+  <rect x="1220" y="438" width="278" height="40" rx="20" fill="#F1B249" fill-opacity="0.15" stroke="#F1B249" stroke-opacity="0.55"/>
+  <text x="1359" y="464" text-anchor="middle" fill="#F1B249" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700">no network · no API keys</text>
+
+  <!-- ===== Domain and platform ===== -->
+  <rect class="card" x="70" y="606" width="710" height="150" rx="24"/>
+  <text class="title" x="98" y="648">Pure Kotlin domain · 27 JUnit tests, 27 passing</text>
+  <text class="body" x="98" y="686">CookTimer: timestamp countdown, pause / resume / restart / finish, focus selection</text>
+  <text class="body" x="98" y="714">RecipeScaler: servings, common fractions, grams and millilitres</text>
+  <text class="body" x="98" y="742">CookNavigator: clamped step flow · recipe data integrity tests</text>
+
+  <rect class="card" x="810" y="606" width="720" height="150" rx="24"/>
+  <text class="title" x="838" y="648">PICO Spatial SDK 6.3.4 · Android 35</text>
+  <text class="body" x="838" y="686">DefaultWindowContainer · WindowContainer(Planar / Volumetric)</text>
+  <text class="body" x="838" y="714">SpatialView · ECS ModelEntity · PhysicallyBasedMaterial · AttachmentPanel</text>
+  <text class="body" x="838" y="742">spatialHoverEffect · LocalSpatialNavigator · ToneGenerator chime</text>
+
+  <!-- ===== Agentic build loop ===== -->
+  <rect class="band" x="70" y="792" width="1460" height="190" rx="24"/>
+  <text class="title" x="98" y="834">Verifiable agentic build loop</text>
+  <text class="muted" x="98" y="860">PICO CLI 1.0.0 + DeepSeek Harness coding agent + two opencode plan reviews; every claim below is reproducible from the repository.</text>
+
+  <rect class="chip" x="96" y="878" width="244" height="58" rx="16"/>
+  <text class="chip-text" x="218" y="902" text-anchor="middle">PICO CLI scaffold</text>
+  <text class="chip-text" x="218" y="922" text-anchor="middle">+ knowledge pull</text>
+
+  <rect class="chip" x="390" y="878" width="244" height="58" rx="16"/>
+  <text class="chip-text" x="512" y="902" text-anchor="middle">Gradle build</text>
+  <text class="chip-text" x="512" y="922" text-anchor="middle">27 JUnit tests</text>
+
+  <rect class="chip" x="684" y="878" width="244" height="58" rx="16"/>
+  <text class="chip-text" x="806" y="902" text-anchor="middle">PICO Emulator 6.3.1</text>
+  <text class="chip-text" x="806" y="922" text-anchor="middle">install + launch + capture</text>
+
+  <rect class="chip" x="978" y="878" width="244" height="58" rx="16"/>
+  <text class="chip-text" x="1100" y="902" text-anchor="middle">Semantic query / action</text>
+  <text class="chip-text" x="1100" y="922" text-anchor="middle">+ smoke script</text>
+
+  <rect class="chip" x="1272" y="878" width="236" height="58" rx="16"/>
+  <text class="chip-text" x="1390" y="902" text-anchor="middle">opencode reviews</text>
+  <text class="chip-text" x="1390" y="922" text-anchor="middle">and targeted fixes</text>
+
+  <path class="line" d="M340 907 L388 907" marker-end="url(#arrow)"/>
+  <path class="line" d="M634 907 L682 907" marker-end="url(#arrow)"/>
+  <path class="line" d="M928 907 L976 907" marker-end="url(#arrow)"/>
+  <path class="line" d="M1222 907 L1270 907" marker-end="url(#arrow)"/>
+
+  <text class="muted" x="98" y="970">Owner-only: PICO developer account · Discord · Devpost · GitHub release · YouTube upload · submission. The app itself requests no network, accounts, API keys or paid services.</text>
+</svg>

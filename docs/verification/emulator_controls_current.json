@@ -1,0 +1,362 @@
+{
+  "tool_name": "interact.query",
+  "tool_status": "SUCCESS",
+  "summary": "interact.query result.",
+  "data": {
+    "version": 4,
+    "package": "com.dawnclerk.mise",
+    "revision": 2829418,
+    "partial": false,
+    "total": 39,
+    "controls": [
+      {
+        "node": "n_-HtiYnMaCG2Ygja7qz_It0P2",
+        "name": "⏱ 0:12",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_B6OTZUXhB2kttxFIt2VUk7VQ",
+        "name": "Cook mode",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_VEwLwBZvlYaBxAikf9S2flAx",
+        "name": "Got it",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_esICUMNQ1hBa21-l946NdRI2",
+        "name": "🍋 Lemon Orzo with Peas 25 min · Easy · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_QI3lzA8zb8viwJumHn-Y0Ot8",
+        "name": "🐟 Miso Butter Salmon 20 min · Easy · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_TwD3FNjLcq37UFgQn6c1z7jL",
+        "name": "🌱 Crispy Chickpea Sheet Pan 35 min · Easy · Serves 4",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_YexioY80_dpR7H0KqxykswYb",
+        "name": "🍅 Tomato Egg Stir-Fry 15 min · Easy · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_nQIXcYzNRGHKRm4XSlEJm-mi",
+        "name": "🍜 Weeknight Miso Ramen 25 min · Medium · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_S1ip9V61dkzZKqi1sUiHbon4",
+        "name": "🍗 Harissa Chicken & Potatoes 50 min · Medium · Serves 4",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_1zcTE_Cbw7HQXblIDNNSH9ee",
+        "name": "🥣 Cardamom Overnight Oats 10 min · Easy · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_XhtmsLXraezDinQiORipVpdQ",
+        "name": "🌿 Ginger Scallion Noodles 15 min · Easy · Serves 2",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_qZMkUXFIDc9wozhpNEltB3gX",
+        "name": "−",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_XPPTzoD2WzHwtwu3RG_EVpMD",
+        "name": "+",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_778DBSlPFvKi-6Z406l55vKp",
+        "name": "Start cooking",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      },
+      {
+        "node": "n_U-zAcpbHh2j2QCc0ghRWJkUC",
+        "name": "Timer totem",
+        "role": "Button",
+        "actions": [
+          {
+            "id": 16,
+            "key": "click",
+            "parameters": {}
+          }
+        ],
+        "window": 101
+      }
+    ],
+    "content": [
+      {
+        "node": "n_QYnYtnuUrhzgIXEe_S5tptQv",
+        "name": "MISE",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_37k1rlYcLcZeYvvn26IhyhHS",
+        "name": "SPATIAL COOKING COPILOT",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_pximpR0unLQ_dgrSIAXe0nQw",
+        "name": "New here? Pick a recipe, open Cook mode, then keep the Timer totem in view. Every window can live wherever you place it.",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_atqySxlj_6Z7syAT-hNLb6IO",
+        "name": "THE LIBRARY",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_A3dBrCsMWU9P0MUvZFrvnmYa",
+        "name": "🍋",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_psFavLL6Xi7LAn8ICy8C0aXn",
+        "name": "TONIGHT'S PICK",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_Y-uysHTG1eHCazqxU2a1utPn",
+        "name": "Lemon Orzo with Peas",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_LDCVeGG4JnZ8xNA0Y69CwtJR",
+        "name": "One pan, bright and green",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_dGNF08JeYCrjoJDCnwgd9QIO",
+        "name": "25 min",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_9ebtCljc0p2cSthjuanzJQxh",
+        "name": "Easy",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_byXTvzk3Re42an8ok0SWT4Gh",
+        "name": "Vegetarian",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_vRfhMwpKJGAbEDbB16ITMpzp",
+        "name": "One-pan",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_uNmx-FJf20dbMdHjCLedlw8b",
+        "name": "INGREDIENTS",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_qq46RFdwj8g740bGElyfx67u",
+        "name": "Serves 2",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_WbAyAkYuWYtHgOxONNvntH5Z",
+        "name": "180 g orzo",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_OXdeK8wdPnvWMuxwhxVrPXzi",
+        "name": "500 ml vegetable stock",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_79o5YDm_n8gPuP2G3HNj6kpR",
+        "name": "150 g frozen peas",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_AInQKM8qzyTtjQGGqIa9xy-G",
+        "name": "1 lemon (zest + juice)",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_WQFCcHj4V7gh_kKN-ca6kmjN",
+        "name": "2 cloves garlic (minced)",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_Fq2HSxXemwlYW2dnBI_7VP5x",
+        "name": "2 tbsp olive oil",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_ZPRv-jsvNOm_bC8eOie6-Pzo",
+        "name": "30 g parmesan (finely grated)",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_tsQlDVR3ZSJT3lTdkV1aKdSh",
+        "name": "1/2 tsp fine salt",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_0M1rL_WEDcKoMrRSzDwB270h",
+        "name": "1/4 tsp black pepper",
+        "role": "TextView",
+        "window": 101
+      },
+      {
+        "node": "n_m_XbjKgs0pIUjiJvMKg29IBL",
+        "name": "Tip  Parmesan off the heat keeps it silky; lemon zest at the very end keeps it loud.",
+        "role": "TextView",
+        "window": 101
+      }
+    ],
+    "operationId": "87072f8b-b356-42d2-a7fa-a5ce875a4eeb"
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

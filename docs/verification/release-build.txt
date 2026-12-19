@@ -1,0 +1,15 @@
+Mise release build summary
+Date: 2026-12-19 (local)
+Command: ./gradlew testDebugUnitTest assembleRelease --no-daemon
+Result: BUILD SUCCESSFUL
+Artifact: dist/Mise-1.0.0.apk (copy of app/build/outputs/apk/release/app-release.apk)
+Size bytes: 27290723
+SHA-256: 417114ce908f85a39f2281880a18e8067ea24440bcd3f6801fb6c6e655f86457
+Package: com.dawnclerk.mise
+versionCode: 1
+versionName: 1.0.0
+compileSdk: 35
+minSdk: 35
+targetSdk: 35
+Signing: Android debug keystore (hackathon/emulator install)
+Evidence: docs/verification/apk-badging.txt, apk-permissions.txt, dist-sha256.txt, test-summary.txt

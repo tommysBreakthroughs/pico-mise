@@ -1,0 +1,38 @@
+
+== Waiting for emulator and installing dist/Mise-1.0.0.apk
+Performing Streamed Install
+Success
+
+== Cold-launching com.dawnclerk.mise
+
+== Checking the Library window
+found: Cook mode
+found: Start cooking
+found: Timer totem
+
+== Opening Cook mode from the Library
+found: Start 0:30 timer
+found: Next step
+
+== Opening the volumetric Timer totem from Cook mode
+found: 5 min
+found: 10 min
+
+== Starting a five-minute quick timer inside the Timer totem
+found: Pause
+found: Restart
+found: Clear
+
+== Closing the Timer totem from its own panel
+Timer totem closed
+
+== Starting the real 30-second step timer in Cook mode
+found: Restart timer
+found: Pause
+
+== Capturing a real emulator screenshot
+
+== Closing Cook mode
+found: Start cooking
+
+SMOKE TEST PASSED: library, cook mode, volumetric timer totem, quick timer, step timer and close paths verified.
